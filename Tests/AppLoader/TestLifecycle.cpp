@@ -195,7 +195,10 @@ TEST_F(TestLifecycle, KeepsLongAbsolutePath)
     ASSERT_GT(game.string().size(), 128u);
 
     ASSERT_TRUE(LoadApplication(game.c_str()));
-    EXPECT_EQ(std::filesystem::path(CurrentLoadedAppInfo.path), game);
+    // Загрузчик хранит канонизированный путь: на macOS /var — симлинк на
+    // /private/var, поэтому исходный путь и сохранённый не совпадают.
+    EXPECT_EQ(std::filesystem::path(CurrentLoadedAppInfo.path),
+            std::filesystem::weakly_canonical(game));
 
     UnloadApplication();
 }
