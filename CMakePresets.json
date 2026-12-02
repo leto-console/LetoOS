@@ -60,6 +60,19 @@
                 "PRESET_DEFINE_MACRO": "__LINUX__"
             }
         },
+        {
+            "name": "macos-base",
+            "inherits": "base",
+            "hidden": true,
+            "cacheVariables": {
+                "PRESET_DEFINE_MACRO": "__LINUX__"
+            },
+            "condition": {
+                "type": "equals",
+                "lhs": "${hostSystemName}",
+                "rhs": "Darwin"
+            }
+        },
 		{
             "name": "stm32f401xc-debug",
             "inherits": "stm32-base",
@@ -104,6 +117,19 @@
                 "CMAKE_BUILD_TYPE": "Debug",
                 "PRESET_NAME": "linux-debug"
             }
+        },
+        {
+            "name": "macos-debug",
+            "displayName": "macos-debug",
+            "inherits": "macos-base",
+            "architecture": {
+                "value": "arm64",
+                "strategy": "external"
+            },
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug",
+                "PRESET_NAME": "macos-debug"
+            }
         }
     ],
     "buildPresets": [
@@ -126,6 +152,10 @@
         {
             "name": "linux-debug",
             "configurePreset": "linux-debug"
+        },
+        {
+            "name": "macos-debug",
+            "configurePreset": "macos-debug"
         }
     ]
 }

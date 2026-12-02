@@ -2,7 +2,7 @@
 
 #include "SDLDisplay.hpp"
 
-#include <SDL2/SDL.h>
+#include <SDL.h>
 
 #include <GraphicsPC/BufferScreen.hpp>
 

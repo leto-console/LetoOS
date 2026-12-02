@@ -1,4 +1,4 @@
-name: Multi-Platform Build (STM32, Windows & Linux)
+name: Multi-Platform Build (STM32, Windows, Linux & macOS)
 
 on:
   push:
@@ -27,6 +27,11 @@ jobs:
           - preset: "linux-debug"
             os: ubuntu-latest
             test: true
+          # macos-latest — единственный arm64-раннер: невыровненный указатель
+          # в ABI-структуре виден только ld64 (#93).
+          - preset: "macos-debug"
+            os: macos-latest
+            test: true
     runs-on: ${{ matrix.os }}
 
     steps:
@@ -48,6 +53,11 @@ jobs:
     - name: Install Dependencies (Windows)
       if: runner.os == 'Windows'
       run: choco install ninja
+
+    # SDL2 нужен ветке __LINUX__ (её же собирает macOS): дисплей SDLDisplay.
+    - name: Install Dependencies (macOS)
+      if: runner.os == 'macOS'
+      run: brew install ninja sdl2
 
     - name: Set up MSVC Developer Command Prompt (Windows)
       if: runner.os == 'Windows'

@@ -79,6 +79,10 @@ if (NOT "${PRESET_DEFINE_MACRO}" STREQUAL "__STM32__" AND
         set_target_properties(${target} PROPERTIES
             PREFIX "lib"
             OUTPUT_NAME "${output_name}"
+            # Имена фикстур — часть контракта тестов, а не платформы: тесты
+            # открывают lib<name>.so и на Darwin. dlopen расширение не смотрит,
+            # а AppLoader принимает .so на всех Unix-платформах.
+            SUFFIX ".so"
             LIBRARY_OUTPUT_DIRECTORY "${LETO_TEST_FIXTURE_DIR}"
         )
         add_dependencies(${PROJECT_NAME}_tests ${target})
@@ -92,6 +96,7 @@ if (NOT "${PRESET_DEFINE_MACRO}" STREQUAL "__STM32__" AND
     set_target_properties(TestNoSymbolFixture PROPERTIES
         PREFIX "lib"
         OUTPUT_NAME "no_symbol"
+        SUFFIX ".so"
         LIBRARY_OUTPUT_DIRECTORY "${LETO_TEST_FIXTURE_DIR}"
     )
     add_dependencies(${PROJECT_NAME}_tests TestNoSymbolFixture)
@@ -102,6 +107,7 @@ if (NOT "${PRESET_DEFINE_MACRO}" STREQUAL "__STM32__" AND
     set_target_properties(TestWrongMagicFixture PROPERTIES
         PREFIX "lib"
         OUTPUT_NAME "wrong_magic"
+        SUFFIX ".so"
         LIBRARY_OUTPUT_DIRECTORY "${LETO_TEST_FIXTURE_DIR}"
     )
     add_dependencies(${PROJECT_NAME}_tests TestWrongMagicFixture)
