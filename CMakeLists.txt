@@ -108,9 +108,8 @@ elseif (${PRESET_DEFINE_MACRO} STREQUAL "__WIN__")
 
 elseif (${PRESET_DEFINE_MACRO} STREQUAL "__LINUX__")
 
-    # Ветка обслуживает Unix-бэкенд: Linux и macOS (см. ADR 0003).
+    # Ветка обслуживает Unix-бэкенд, включая macOS (ADR 0003).
     find_package(SDL2 REQUIRED CONFIG)
-    # CMAKE_DL_LIBS пуст на macOS (dlopen в libSystem) и равен dl на glibc.
     target_link_libraries(${PROJECT_NAME} PUBLIC SDL2::SDL2 ${CMAKE_DL_LIBS})
 
 endif ()
