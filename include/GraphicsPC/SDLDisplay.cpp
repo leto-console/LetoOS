@@ -14,6 +14,11 @@ static bool closeFlag = false;
 // Минимальный маппинг SDL_Scancode -> VK_*. Расширять по мере надобности.
 static uint64_t ScancodeToVK(SDL_Scancode sc)
 {
+    if (sc >= SDL_SCANCODE_A && sc <= SDL_SCANCODE_Z)
+    {
+        return KeyCodePC::KEY_A + (sc - SDL_SCANCODE_A);
+    }
+
     switch (sc)
     {
     case SDL_SCANCODE_ESCAPE:    return KeyCodePC::KEY_ESCAPE;
@@ -26,8 +31,6 @@ static uint64_t ScancodeToVK(SDL_Scancode sc)
     case SDL_SCANCODE_RIGHT:     return KeyCodePC::KEY_RIGHT;
     case SDL_SCANCODE_UP:        return KeyCodePC::KEY_UP;
     case SDL_SCANCODE_DOWN:      return KeyCodePC::KEY_DOWN;
-    case SDL_SCANCODE_A:         return KeyCodePC::KEY_A;
-    case SDL_SCANCODE_B:         return KeyCodePC::KEY_B;
     // ...
     default:                     return 0;
     }
