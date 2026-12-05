@@ -43,7 +43,10 @@ if(${LIBRARY_TYPE} STREQUAL "SHARED")
 endif()
 
 if("${PRESET_DEFINE_MACRO}" STREQUAL "__STM32__")
-	file(GLOB HW_COURCES "src/*.cpp" "src/*.c" )
+	file(GLOB HW_COURCES
+		"Drivers/STM32F4xx_HAL_Driver/Src/*.c"
+		"src/*.cpp" "src/*.c"
+	)
 	target_sources(${PROJECT_NAME} PRIVATE "${HW_COURCES}")
 endif()
 
