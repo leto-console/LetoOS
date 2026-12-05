@@ -13,9 +13,8 @@
 
 #include <gtest/gtest.h>
 
-#include <AppLoader/AppLoader.hpp>
-
-#include <LetoAPI_V1_System/Make.hpp>
+#include <LetoOS/AppLoader/AppLoader.hpp>
+#include <LetoOS/LetoAPI_V1_System/Make.hpp>
 
 #include <TestSupport.hpp>
 

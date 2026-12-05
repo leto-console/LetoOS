@@ -13,12 +13,11 @@
 
 #include <gtest/gtest.h>
 
-#include <AppLoader/AppLoader.hpp>
-
 #include <LetoAPI_V1/Application/LetoApplication_V1.h>
 
-#include <LetoAPI_V1_System/Make.hpp>
-#include <System/SystemSceneManager.hpp>
+#include <LetoOS/AppLoader/AppLoader.hpp>
+#include <LetoOS/LetoAPI_V1_System/Make.hpp>
+#include <LetoOS/System/SystemSceneManager.hpp>
 
 #include <TestSupport.hpp>
 

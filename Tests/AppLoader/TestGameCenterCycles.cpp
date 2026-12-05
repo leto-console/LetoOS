@@ -14,13 +14,13 @@
 
 #include <gtest/gtest.h>
 
-#include <AppLoader/AppLoader.hpp>
+#include <LetoOS/AppLoader/AppLoader.hpp>
+#include <LetoOS/LetoAPI_V1_System/Make.hpp>
+#include <LetoOS/System/SystemSceneManager.hpp>
+#include <LetoOS/AppLoader/AppScene.hpp>
+#include <LetoOS/GamesSupport/GameCenter.hpp>
 
-#include <LetoAPI_V1_System/Make.hpp>
-#include <System/SystemSceneManager.hpp>
 
-#include <AppLoader/AppScene.hpp>
-#include <GamesSupport/GameCenter.hpp>
 #include <Input/ButtonEvent.hpp>
 #include <Input/SystemInputID.hpp>
 

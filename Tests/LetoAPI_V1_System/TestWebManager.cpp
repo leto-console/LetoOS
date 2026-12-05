@@ -2,11 +2,11 @@
 
 #include <cstdint>
 
-#include <Time/TimeUtils.hpp>
+#include <LetoOS/Time/TimeUtils.hpp>
 
-#include <System/DeviceID.hpp>
-#include <LetoAPI_V1_System/Make.hpp>
-#include <LetoAPI_V1_System/Web/WebManager.hpp>
+#include <LetoOS/System/DeviceID.hpp>
+#include <LetoOS/LetoAPI_V1_System/Make.hpp>
+#include <LetoOS/LetoAPI_V1_System/Web/WebManager.hpp>
 
 class WebManagerTest : public ::testing::Test {
 protected:

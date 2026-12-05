@@ -1,6 +1,6 @@
 #include <gtest/gtest.h>
 
-#include <AppLoader/AppScene.hpp>
+#include <LetoOS/AppLoader/AppScene.hpp>
 
 #include <string>
 
