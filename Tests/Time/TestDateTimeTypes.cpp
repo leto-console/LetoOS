@@ -1,6 +1,6 @@
 #include <gtest/gtest.h>
 
-#include <Time/DateTimeTypes.hpp>
+#include <LetoOS/Time/DateTimeTypes.hpp>
 
 #define FIFO_SIZE 16
 
