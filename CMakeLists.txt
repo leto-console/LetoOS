@@ -152,6 +152,7 @@ if(DEFINED ENV{LETO_PATH})
 
 	add_leto_library(LetoAPI COMPILE_DEFINITIONS LETOCORE_SHARED)
 	add_leto_library(LetoCore COMPILE_DEFINITIONS LETOCORE_SHARED)
+	add_leto_library(LetoUI COMPILE_DEFINITIONS LETO_UI_SHARED)
 
 	if (${PRESET_DEFINE_MACRO} STREQUAL "__WIN__")
 		add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
@@ -172,9 +173,16 @@ else()
         GIT_TAG        main
     )
     FetchContent_MakeAvailable(LetoCore)
+
+	FetchContent_Declare(
+        LetoUI
+        GIT_REPOSITORY https://github.com/leto-console/LetoUI
+        GIT_TAG        main
+    )
+    FetchContent_MakeAvailable(LetoUI)
 endif()
 
-target_link_libraries(${PROJECT_NAME} PUBLIC LetoCore LetoAPI)
+target_link_libraries(${PROJECT_NAME} PUBLIC LetoUI LetoCore LetoAPI)
 # ==============================================================================================================
 
 # === Подключение подсистемы тестов ===
