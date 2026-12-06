@@ -6,7 +6,7 @@
 // ====================================================================================================
 
 #include <Graphics/DefaultFont.hpp>
-#include <Graphics/Fonts/base_6x6/base_6x6_font.hpp>
+#include <Graphics/Fonts/mono_6x6/mono_6x6_font.hpp>
 
 static const LetoFont_V1* GetFont(uint32_t width, uint32_t height, uint32_t type)
 {
@@ -19,7 +19,7 @@ static const LetoFont_V1* GetFont(uint32_t width, uint32_t height, uint32_t type
 
 static const LetoFont_V1* FindFont(uint8_t height, LetoFont_V1_Type type)
 {
-    const GlyphFont* default_font = &Base_6x6_Font;
+    const GlyphFont* default_font = &Mono_6x6_Font;
     const GlyphFont* find_font = GlyphFont::Find(height, type);
     
     return GlyphFont::ToHandle(find_font ? find_font : default_font);
