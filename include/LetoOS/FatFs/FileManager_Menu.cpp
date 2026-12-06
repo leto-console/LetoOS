@@ -4,13 +4,14 @@
 #include <LetoOS/AppLoader/AppLoader.hpp>
 #include <LetoAPI_V1/LetoAPI_V1.h>
 #include <Input/SystemInputID.hpp>
+#include <LetoFunctions/Font.hpp>
 
 FileManager_Menu::FileManager_Menu(Point2_i position)
     : ParamMenu<uint8_t, 8>{ 8, position, true },
     left_level_up{ this, &FileManager_Menu::LevelUp },
     left_close{ this, &FileManager_Menu::Close }
 {
-    SetStyle(MenuStyle::STYLE_2, IFont::FromHandle(leto_api_v1->Font->GetFont(7, 7, 1)));
+    SetStyle(MenuStyle::STYLE_2, leto::font::FindFont(6, LFT_V1_MONO_NORMAL));
 
     left_level_up.Catch(SYSTEM_BTN_LEFT, BCM_SINGLE_PRESS);
     left_level_up.Enable();

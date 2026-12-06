@@ -7,6 +7,8 @@
 #include <utility>
 #include <Graphics/IScreen.hpp>
 
+#include <LetoFunctions/Font.hpp>
+
 // ====================================================================================================
 
 static void __DrawBitmap(IScreen& impl_screen, int32_t x, int32_t y, const uint8_t* bitmap, uint8_t width, uint8_t height, LetoColor_V1 color)
@@ -462,8 +464,6 @@ static void __DrawGlyph(IScreen& impl_screen, Point2_i point, const GlyphData &d
 
 #define __GET_SYMBOL(text) (text < 0 ? 256 + text : text)
 
-#include <Graphics/Fonts/base_6x6/base_6x6_font.hpp>
-
 static uint32_t GetTextWidth(
     const char* text, uint32_t length,
     const LetoFont_V1* font, 
@@ -483,7 +483,7 @@ static void DrawString(
     if (!screen || !text) return;
     IScreen& impl_screen = *IScreen::FromHandle(screen);
 
-    const GlyphFont& impl_font = font ? *GlyphFont::FromHandle(font) : Base_6x6_Font;
+    const GlyphFont& impl_font =  *GlyphFont::FromHandle(font ? font : leto::font::GetDefaultFont()) ;
     Point2_i point{ x, y };
 	
 	RGBColor draw_color = color; 
@@ -570,7 +570,7 @@ static uint32_t GetTextWidth(
     if (!text) 
         return 0;
 
-    const GlyphFont& impl_font = font ? *GlyphFont::FromHandle(font) : Base_6x6_Font;
+    const GlyphFont& impl_font = *GlyphFont::FromHandle(font ? font : leto::font::GetDefaultFont());
 
 	int width = 0;
 
