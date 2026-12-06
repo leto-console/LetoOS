@@ -8,6 +8,7 @@
 #include <DrawFunctions/DrawRectangle.hpp>
 #include <DrawFunctions/DrawBitmap.hpp>
 #include <DrawFunctions/DrawText.hpp>
+#include <LetoFunctions/Font.hpp>
 
 Account_SettingScene::Account_SettingScene(ISceneManager* scene_manager, uint32_t editID, uint32_t deleteID)
 	: IScene{scene_manager}, editID{ editID }, deleteID{ deleteID }
@@ -15,7 +16,7 @@ Account_SettingScene::Account_SettingScene(ISceneManager* scene_manager, uint32_
 	menu.InitBaseCatchers();
 	menu.AppendMenuItem("ИЗМЕНИТЬ", editID);
 	menu.AppendMenuItem("УДАЛИТЬ", deleteID);
-	menu.SetStyle(MenuStyle::STYLE_3, &Default_Font_7x7_small);
+	menu.SetStyle(MenuStyle::STYLE_3, leto::font::FindFont(6, LFT_V1_MONO_NORMAL));
 	menu.SetHorizonAlignment(MenuHorizonAlignment::CENTER);
 	menu.SetPosition({64, 40});
 	menu.Enable();

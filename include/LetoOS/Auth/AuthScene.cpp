@@ -10,6 +10,7 @@
 #include <LetoOS/Bitmaps/Bitmaps.h>
 #include <DrawFunctions/DrawBitmap.hpp>
 #include <DrawFunctions/DrawText.hpp>
+#include <LetoFunctions/Font.hpp>
 
 enum
 {
@@ -25,7 +26,7 @@ AuthScene::AuthScene(ISceneManager *scene_manager, IDataCell<uint32_t>* SerialNu
 {
 	menu.InitBaseCatchers();
 	menu.EnableReadyLogic();
-	menu.SetStyle(MenuStyle::STYLE_2, &Default_Font_7x7);
+	menu.SetStyle(MenuStyle::STYLE_2, leto::font::FindFont(6, LFT_V1_MONO_NORMAL));
 	menu.SetVerticalAlignment(MenuVerticalAlignment::CENTER);
 	menu.Enable();
 	AddObject(&menu);
