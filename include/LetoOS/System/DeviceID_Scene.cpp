@@ -1,7 +1,7 @@
 #include "DeviceID_Scene.hpp"
 
-#include <UI/ValueSettingUI.hpp>
-#include <UI/ButtonSettingUI.hpp>
+#include <LetoUI/Settings/ValueSettingUI.hpp>
+#include <LetoUI/Settings/ButtonSettingUI.hpp>
 
 #include <LetoOS/System/SystemRestart.hpp>
 
@@ -25,7 +25,7 @@ DeviceID_Scene::DeviceID_Scene(ISceneManager *manager, IDataCell<uint32_t>* Seri
 	//settings.AddSetting<ButtonCallInstanceSettingUI<DeviceID_Scene>>("Рандом", Point2_i{30, 47}, this, &DeviceID_Scene::OnRandom);
 	settings.AddSetting<ButtonCallInstanceSettingUI<DeviceID_Scene>>("Перезагрузить", Point2_i{30, 60}, this, &DeviceID_Scene::OnSave);
 
-	settings.SetFont(&Default_Font_7x7_small);
+	settings.SetFont(leto::font::FindFont(6, LFT_V1_MONO_NORMAL));
 
 	settings.Enable();
 	AddObject(&settings);

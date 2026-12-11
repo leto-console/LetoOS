@@ -17,7 +17,6 @@
 #include <Data/ArenaAllocator.hpp>
 #include <Data/StaticList.hpp>
 
-#include <GamesSupport/BaseGame.hpp>
 #include <LetoOS/AppLoader/AppInfo.hpp>
 
 // Сцены выбора игры + обработки текущей запущенной игры
@@ -32,6 +31,9 @@ protected:
 	uint32_t app_scene_id;
 
 	Timer refresh_timer;
+
+	const LetoFont_V1* font{};
+
 	void RefreshGamesList();
 
 public:
