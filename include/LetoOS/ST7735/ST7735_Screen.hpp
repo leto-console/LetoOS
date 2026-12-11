@@ -46,7 +46,6 @@ public:
 
 	void PixelSet(int x, int y, RGBColor color) override;
 	RGBColor PixelGet(int x, int y) override;
-	void ClearScreen() override;
 	void FillScreen(RGBColor color) override;
 };
 

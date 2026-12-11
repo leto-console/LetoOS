@@ -35,7 +35,7 @@ bool ST7735_HalDisplay::Render(IDrawer* drawer)
 	int x = column * ST7735_Screen::area_width;
 	int y = row * ST7735_Screen::area_height;
 
-	screen.ClearScreen();
+	//screen.ClearScreen();
 	screen.SetArea(x, y);
 
 	drawer->Draw(screen);

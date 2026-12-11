@@ -24,7 +24,6 @@ BufferScreen::BufferScreen(int width, int height)
 	: width{ width }, height{ height }
 {
 	image = new uint32_t[width * height];
-	ClearScreen();
 }
 
 void BufferScreen::SetSize(int width, int height)
@@ -53,11 +52,6 @@ RGBColor BufferScreen::PixelGet(int x, int y)
 		return BlackColor;
 	
 	return U32model_to_RGBColor(image[y * width + x]);
-}
-
-void BufferScreen::ClearScreen()
-{
-	FillScreen(BlackColor);
 }
 
 void BufferScreen::FillScreen(RGBColor color)
