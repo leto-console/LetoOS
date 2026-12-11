@@ -44,10 +44,8 @@ static RGBColor U16Model_to_RGBColor(uint16_t color)
     return result;
 }
 
-
 ST7735_Screen::ST7735_Screen()
 {
-	ClearScreen();
 }
 
 void ST7735_Screen::SetArea(int x, int y)
@@ -73,11 +71,6 @@ RGBColor ST7735_Screen::PixelGet(int x, int y)
 	uint16_t color = image[(y - area_y) * area_width + x - area_x];
 
 	return U16Model_to_RGBColor(color);
-}
-
-void ST7735_Screen::ClearScreen()
-{
-	FillScreen(BlackColor);
 }
 
 void ST7735_Screen::FillScreen(RGBColor color)

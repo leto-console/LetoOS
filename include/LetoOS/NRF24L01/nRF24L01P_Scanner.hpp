@@ -48,7 +48,7 @@ public:
 		using namespace DrawFunctions;
 
 		// Режим сканирования
-		screen.ClearScreen();
+		screen.FillScreen(BlackColor);
 		DrawLine(screen, { ChannelScan, 0 }, { ChannelScan, 4 }, WhiteColor);
 
 		for (int i = 0; i < 128; i++)

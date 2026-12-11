@@ -11,7 +11,6 @@
 
 SSD1306_Screen::SSD1306_Screen()
 {
-	ClearScreen();
 }
 
 void SSD1306_Screen::PixelSet(int x, int y, RGBColor color)
@@ -38,11 +37,6 @@ RGBColor SSD1306_Screen::PixelGet(int x, int y)
 		return BlackColor;
 
 	return ((pages[y >> 3].columns[x] >> (y & 0x7)) & 1) ? WhiteColor : BlackColor;
-}
-
-void SSD1306_Screen::ClearScreen()
-{
-	FillScreen(BlackColor);
 }
 
 void SSD1306_Screen::FillScreen(RGBColor color)
