@@ -12,6 +12,8 @@
 #include <SceneManager/IScene.hpp>
 #include <SceneManager/ISceneBuilder.hpp>
 
+#include <Data/StaticTextView.hpp>
+
 /**
  * @brief Записать путь к текущему приложению
  */
