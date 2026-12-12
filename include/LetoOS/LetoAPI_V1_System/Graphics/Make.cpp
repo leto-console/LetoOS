@@ -458,7 +458,7 @@ static void FillScreen(LetoScreen_V1* screen, LetoColor_V1 color)
 
 // ====================================================================================================
 
-#include <Graphics/IFont.hpp>
+#include <LetoOS/Graphics/GlyphFont.hpp>
 
 static void __DrawGlyph(IScreen& impl_screen, Point2_i point, const GlyphData &data, RGBColor bitmap_color)
 {

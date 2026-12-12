@@ -5,7 +5,6 @@
 
 #include <LetoOS/System/SystemRestart.hpp>
 
-#include <Graphics/DefaultFont.hpp>
 #include <SceneManager/ISceneManager.hpp>
 
 void DeviceID_Scene::OnRandom()

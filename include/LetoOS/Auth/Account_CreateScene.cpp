@@ -1,7 +1,8 @@
 #include "Account_CreateScene.hpp"
 
-#include <cstring>
+#include "Account_EditScene.hpp"
 
+#include <cstring>
 
 #include "LetoUI/Settings/ISettingUI.hpp"
 #include "LetoUI/Settings/BitmapSettingUI.hpp"
@@ -13,8 +14,6 @@
 #include <LetoOS/Auth/AuthHandler.hpp>
 #include <LetoOS/System/SystemMode.hpp>
 
-#include <Graphics/DefaultFont.hpp>
-#include "Account_EditScene.hpp"
 #include <SceneManager/ISceneManager.hpp>
 
 void Account_CreateScene::OnCreateAccount()

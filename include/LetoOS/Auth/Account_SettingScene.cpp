@@ -1,6 +1,5 @@
 #include "Account_SettingScene.hpp"
 
-#include <Graphics/DefaultFont.hpp>
 #include <Input/SystemInputID.hpp>
 #include <SceneManager/ISceneManager.hpp>
 #include <LetoOS/Auth/AuthHandler.hpp>

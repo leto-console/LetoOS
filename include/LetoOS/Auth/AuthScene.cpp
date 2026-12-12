@@ -1,6 +1,5 @@
 #include <LetoOS/Auth/AuthScene.hpp>
 
-#include <Graphics/DefaultFont.hpp>
 #include <Input/SystemInputID.hpp>
 #include <LetoOS/System/SystemMode.hpp>
 #include <LetoOS/System/DeviceID.hpp>

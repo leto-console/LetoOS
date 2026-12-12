@@ -19,14 +19,12 @@ void Account_EditScene::OnCancel()
 	scene_manager->Return();
 }
 
-#include <LetoOS/Bitmaps/Avatars.hpp>
 #include <LetoOS/Auth/AuthScene.hpp>
+#include <LetoOS/Bitmaps/Avatars.hpp>
 
 #include <LetoUI/Settings/BitmapSettingUI.hpp>
 #include <LetoUI/Settings/ButtonSettingUI.hpp>
 #include <LetoUI/Settings/TextSettingUI.hpp>
-
-#include <Graphics/DefaultFont.hpp>
 
 
 Account_EditScene::Account_EditScene(ISceneManager* scene_manager)

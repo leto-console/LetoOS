@@ -3,12 +3,8 @@
 #include <LetoOS/Auth/AuthHandler.hpp>
 #include <SceneManager/ISceneManager.hpp>
 
-#include <LetoOS/Bitmaps/Avatars.hpp>
-#include <LetoOS/Auth/AuthScene.hpp>
-
-#include <Graphics/DefaultFont.hpp>
-
 #include <LetoOS/Auth/Account.hpp>
+#include <LetoOS/Auth/AuthScene.hpp>
 #include <LetoOS/System/SystemMode.hpp>
 
 #include <Input/SystemInputID.hpp>
