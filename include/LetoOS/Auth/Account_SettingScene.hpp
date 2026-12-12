@@ -14,11 +14,13 @@
 #include <LetoOS/Auth/AccountSettingsCells.hpp>
 #include <SceneManager/IScene.hpp>
 #include <SceneManager/ISceneBuilder.hpp>
-#include <UI/TextSettingUI.hpp>
+#include <LetoUI/Settings/TextSettingUI.hpp>
 
 #include <Data/DataCell.hpp>
 #include <Data/StaticText.hpp>
 #include <UI/Menu/ParamMenu.hpp>
+
+#include <LetoAPI_V1/LetoAPI_V1.h>
 
 class LETO_OS_EXPORT Account_SettingScene : public IScene
 {
@@ -32,6 +34,8 @@ protected:
 
 	// ID сцены с удалением аккаунта
 	uint32_t deleteID;
+
+	const LetoFont_V1* font{};
 
 public:
 	Account_SettingScene(ISceneManager* scene_manager, uint32_t editID, uint32_t deleteID);

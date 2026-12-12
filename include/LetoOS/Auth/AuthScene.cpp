@@ -1,6 +1,5 @@
 #include <LetoOS/Auth/AuthScene.hpp>
 
-#include <Graphics/DefaultFont.hpp>
 #include <Input/SystemInputID.hpp>
 #include <LetoOS/System/SystemMode.hpp>
 #include <LetoOS/System/DeviceID.hpp>
@@ -9,7 +8,6 @@
 #include <LetoOS/Bitmaps/Avatars.hpp>
 #include <LetoOS/Bitmaps/Bitmaps.h>
 #include <DrawFunctions/DrawBitmap.hpp>
-#include <DrawFunctions/DrawText.hpp>
 #include <LetoFunctions/Font.hpp>
 
 enum
@@ -32,11 +30,13 @@ AuthScene::AuthScene(ISceneManager *scene_manager, IDataCell<uint32_t>* SerialNu
 	AddObject(&menu);
 
 	label_input.SetText("ВОЙТИ:");
-	label_input.SetFont(&Default_Font_7x7);
+	label_input.SetFont(leto::font::FindFont(6, LFT_V1_MONO_NORMAL));
 	label_input.SetPosition({0, 5});
 	label_input.SetSize({160, 20});
-	label_input.SetHorizonAlignment(LabelHorizonAlignment::CENTER);
-	AddObject(&label_input);
+	label_input.SetXAlign(UI_XAlign::CENTER);
+	label_input.Enable();
+	label_input.Show();
+	//AddObject(&label_input);
 }
 
 void AuthScene::ShowDeviceID_Scene()
@@ -107,6 +107,7 @@ void AuthScene::Draw(IScreen& screen)
 	if (menu.GetCurrentParam() > _USER_START)
 	{
 		label_input.Enable();
+		label_input.Draw(IScreen::ToHandle(&screen));
 
 		Account account;
 		AuthHandler::Instance().GetAccount(menu.GetCurrentParam() - _USER_START, account);

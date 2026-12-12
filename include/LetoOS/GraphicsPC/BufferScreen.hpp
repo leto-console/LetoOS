@@ -11,7 +11,6 @@
 
 #include <stdint.h>
 
-#include <Graphics/IFont.hpp>
 #include <Graphics/IScreen.hpp>
 
 struct LETO_OS_EXPORT BufferScreen : public IScreen

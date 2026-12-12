@@ -10,7 +10,9 @@
 #include "LetoOSExport.h"
 
 #include <Graphics/IDrawer.hpp>
-#include <DrawFunctions/DrawText.hpp>
+
+#include <LetoFunctions/Draw.hpp>
+#include <LetoFunctions/Font.hpp>
 
 class LETO_OS_EXPORT IndigoScreenDrawer : public IDrawer
 {
@@ -27,10 +29,12 @@ public:
     void Draw(IScreen& screen)
     {
         screen.FillScreen(IndigoColor);
-        DrawFunctions::DrawString(screen, { 30, 30 }, message, WhiteColor, RedColor);
-        DrawFunctions::DrawString(screen, { 30, 50 }, restart[0], WhiteColor, BlackColor);
-        DrawFunctions::DrawString(screen, { 30, 60 }, restart[1], WhiteColor, BlackColor);
-        DrawFunctions::DrawString(screen, { 30, 80 }, data, WhiteColor, BlackColor, true);
+
+        using namespace leto::graphics;
+        DrawString(IScreen::ToHandle(&screen), { 30, 30 }, message, nullptr, WhiteColor, RedColor);
+        DrawString(IScreen::ToHandle(&screen), { 30, 50 }, restart[0], nullptr, BlackColor, WhiteColor);
+        DrawString(IScreen::ToHandle(&screen), { 30, 60 }, restart[1], nullptr, BlackColor, WhiteColor);
+        DrawString(IScreen::ToHandle(&screen), { 30, 80 }, data, nullptr, WhiteColor, BlackColor);
     }
 
     void Loop() { }

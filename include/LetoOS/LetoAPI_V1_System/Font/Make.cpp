@@ -5,18 +5,18 @@
 
 // ====================================================================================================
 
-#include <Graphics/DefaultFont.hpp>
-#include <Graphics/Fonts/mono_6x6/mono_6x6_font.hpp>
+#include <LetoOS/Fonts/mono_6x6/mono_6x6_font.hpp>
+
+#include <LetoOS/System/IndigoScreen.hpp>
 
 static const GlyphFont& default_font = Mono_6x6_Font;
 
 static const LetoFont_V1* GetFont(uint32_t width, uint32_t height, uint32_t type)
 {
-    if (width == 8 && height == 8) return IFont::ToHandle(&Default_Font_8x8);
-    if (width == 7 && height == 7) return IFont::ToHandle(type == 1 ? &Default_Font_7x7_small : &Default_Font_7x7);
+    CrashIndigoScreen("Old Get Font", "Deprecated");
 
     // Шрифт по умолчанию, если шрифт не найден
-    return IFont::ToHandle(&Default_Font_8x8);
+    return nullptr;
 }
 
 static const LetoFont_V1* FindFont(uint8_t height, LetoFont_V1_Type type)

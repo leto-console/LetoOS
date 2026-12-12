@@ -11,9 +11,14 @@
 #include <LetoOS/FatFs/FileManager_Menu.hpp>
 #include <Input/SystemInputID.hpp>
 #include <SceneManager/ISceneManager.hpp>
-#include <UI/Text/UI_Label.hpp>
-#include <LetoAPI_V1/LetoAPI_V1.h>
 #include <LetoOS/SDCard/SDCard_ExtDevice.hpp>
+
+#include <LetoFunctions/Font.hpp>
+#include <LetoUI/Text/UI_Label.hpp>
+
+#include <LetoAPI_V1/LetoAPI_V1.h>
+
+NEW_LETO_UI_USING
 
 class FileManager : public IScene
 {
@@ -26,10 +31,11 @@ public:
         : IScene{scene_manager}, menu{ Point2_i{ 0, 8 } }
 	{
         path.SetPosition({80, 0});
-        path.SetHorizonAlignment(LabelHorizonAlignment::CENTER);
-        path.SetFont(IFont::FromHandle(leto_api_v1->Font->GetFont(7, 7, 1)));
+        path.SetXAlign(UI_XAlign::CENTER);
+        path.SetFont(leto::font::FindFont(7, LFT_V1_MONO_NORMAL));
         path.Enable();
-        AddObject(&path);
+        path.Show();
+        //AddObject(&path);
 
         menu.InitDevice(sdcard_extdev);
         menu.InitBaseCatchers();
@@ -42,6 +48,11 @@ public:
     {
         menu.Refresh();
         path.SetText(menu.GetCharPath());
+    }
+
+    void Draw(IScreen& screen) override
+    {
+        path.Draw(IScreen::ToHandle(&screen));
     }
 
     void Loop() override
@@ -59,6 +70,7 @@ public:
             path.SetTextColor(DeepOrangeColor);
             path.SetColorInverse(true);
         }
+        path.Loop();
 
         if (!menu.IsActive())
             scene_manager->Return();

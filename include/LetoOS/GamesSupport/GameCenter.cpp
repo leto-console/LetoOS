@@ -4,8 +4,11 @@
 #include <SceneManager/ISceneManager.hpp>
 
 #include <Input/SystemInputID.hpp>
-#include <DrawFunctions/DrawText.hpp>
+
 #include <LetoOS/AppLoader/AppScene.hpp>
+
+#include <LetoFunctions/Draw.hpp>
+#include <LetoFunctions/Font.hpp>
 
 void GameCenter::RefreshGamesList()
 {
@@ -28,6 +31,8 @@ GameCenter::GameCenter(ISceneManager* scene_manager, uint32_t app_scene_id)
 	refresh_timer.Start(1000);
 	games_menu.InitBaseCatchers();
 	games_menu.Enable();
+
+	font = leto::font::FindFont(7, LFT_V1_MONO_NORMAL);
 }
 
 void GameCenter::OnShow()
@@ -43,7 +48,7 @@ void GameCenter::Draw(IScreen& screen)
 {
 	static constexpr StaticText32 title = "------ИГРЫ------";
 
-	DrawFunctions::DrawString(screen, { }, title, WhiteColor, BlackColor);
+	leto::graphics::DrawString(IScreen::ToHandle(&screen), { }, title, font, WhiteColor, BlackColor);
 	games_menu.Draw(screen);
 }
 

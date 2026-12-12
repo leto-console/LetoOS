@@ -14,14 +14,15 @@ set(BIN_DIR "$ENV{LETO_PATH}/Common/${CMAKE_PRESET_NAME}/bin")
 
 file(
 	GLOB C_CPP_COURCES 
-	"src/*/*.cpp" "src/*/*.c"
-	"src/*/*/*.cpp" "src/*/*/*.c"
-	"src/*/*/*/*.cpp" "src/*/*/*/*.c"
-	"src/*/*/*/*/*.cpp" "src/*/*/*/*/*.c"
-	"include/*/*.cpp" "include/*/*.c"
-	"include/*/*/*.cpp" "include/*/*/*.c"
-	"include/*/*/*/*.cpp" "include/*/*/*/*.c"
-	"include/*/*/*/*/*.cpp" "include/*/*/*/*/*.c"
+	"src/LetoOS/*.cpp" 				"src/LetoOS/*.c"
+	"src/LetoOS/*/*.cpp" 			"src/LetoOS/*/*.c"
+	"src/LetoOS/*/*/*.cpp" 			"src/LetoOS/*/*/*.c"
+	"src/LetoOS/*/*/*/*.cpp" 		"src/LetoOS/*/*/*/*.c"
+
+	"include/LetoOS/*.cpp" 			"include/LetoOS/*.c"
+	"include/LetoOS/*/*.cpp" 		"include/LetoOS/*/*.c"
+	"include/LetoOS/*/*/*.cpp" 		"include/LetoOS/*/*/*.c"
+	"include/LetoOS/*/*/*/*.cpp" 	"include/LetoOS/*/*/*/*.c"
 )
 
 add_compile_definitions(${PRESET_DEFINE_MACRO})

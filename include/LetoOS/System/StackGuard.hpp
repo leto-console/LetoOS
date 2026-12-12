@@ -13,7 +13,6 @@
 #include <Graphics/IDisplay.hpp>
 #include <Graphics/IDrawer.hpp>
 #include <Data/StaticText.hpp>
-#include <DrawFunctions/DrawText.hpp>
 
 /**
  * @brief Защитник стековой памяти 

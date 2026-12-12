@@ -21,13 +21,14 @@
 #include <utility>
 
 #include <Data/RingFIFO_Static.hpp>
-#include <UI/CapacityIndicatorUI.hpp>
 
 #include <Graphics/IDrawer.hpp>
 #include <LetoOS/GamesSupport/GameCenter.hpp>
 #include <LetoOS/TaskHandler/PriorityTaskSheduler.hpp>
 
 #include <SceneManager/SceneManager.hpp>
+
+#include <LetoUI/Data/CapacityIndicatorUI.hpp>
 
 class LETO_OS_EXPORT SystemSceneManager : public SceneManager<32, 1024, 18 * 1024>
 {

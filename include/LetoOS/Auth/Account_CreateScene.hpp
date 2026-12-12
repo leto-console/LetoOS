@@ -13,8 +13,8 @@
 #include <LetoOS/Auth/Account.hpp>
 #include <LetoOS/Auth/AccountSettingsCells.hpp>
 #include <SceneManager/IScene.hpp>
-#include <UI/TextSettingUI.hpp>
-#include <UI/SettingsContainer.hpp>
+#include <LetoUI/Settings/TextSettingUI.hpp>
+#include <LetoUI/Settings/SettingsContainer.hpp>
 #include <SceneManager/IScene.hpp>
 #include <SceneManager/ISceneBuilder.hpp>
 
