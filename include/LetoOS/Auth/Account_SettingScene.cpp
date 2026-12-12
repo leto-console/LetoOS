@@ -1,13 +1,13 @@
 #include "Account_SettingScene.hpp"
 
-#include <Graphics/DefaultFont.hpp>
 #include <Input/SystemInputID.hpp>
 #include <SceneManager/ISceneManager.hpp>
 #include <LetoOS/Auth/AuthHandler.hpp>
 #include <LetoOS/Bitmaps/Avatars.hpp>
-#include <DrawFunctions/DrawRectangle.hpp>
 #include <DrawFunctions/DrawBitmap.hpp>
-#include <DrawFunctions/DrawText.hpp>
+#include <LetoFunctions/Font.hpp>
+
+#include <LetoFunctions/Draw.hpp>
 #include <LetoFunctions/Font.hpp>
 
 Account_SettingScene::Account_SettingScene(ISceneManager* scene_manager, uint32_t editID, uint32_t deleteID)
@@ -21,6 +21,8 @@ Account_SettingScene::Account_SettingScene(ISceneManager* scene_manager, uint32_
 	menu.SetPosition({64, 40});
 	menu.Enable();
 	AddObject(&menu);
+
+	font = leto::font::FindFont(7, LFT_V1_MONO_NORMAL);
 }
 
 void Account_SettingScene::Draw(IScreen& screen)
@@ -32,16 +34,12 @@ void Account_SettingScene::Draw(IScreen& screen)
 
 	int text_y = 10;
 	text_y += (data->height / 2);
-	text_y -= Default_Font_8x8.GetHeight() / 2;
+	text_y -= leto::font::GetHeight(font) / 2;
 
-	DrawRectangle(
-		screen,
-		{ 44, text_y - 1 },
-		{ 44 + TextWidth(cur_account.name.GetOrDefault(), &Default_Font_8x8), text_y + Default_Font_8x8.GetHeight() },
-		WhiteColor
-	);
-
-	DrawString(screen, { 44, text_y }, cur_account.name.GetOrDefault(), WhiteColor, BlackColor, true, &Default_Font_8x8);
+	leto::graphics::DrawString(
+		IScreen::ToHandle(&screen), 
+		{ 44, text_y }, cur_account.name.GetOrDefault(), 
+		font, BlackColor, WhiteColor);
 }
 
 bool Account_SettingScene::ProcessInput(const AppEvent& event)

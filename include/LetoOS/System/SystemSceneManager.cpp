@@ -51,8 +51,7 @@ void SystemSceneManager::Loop()
 	SceneManager::Loop();
 }
 
-#include <Graphics/DefaultFont.hpp>
-#include <DrawFunctions/DrawText.hpp>
+#include <LetoFunctions/Draw.hpp>
 
 void SystemSceneManager::Draw(IScreen& screen)
 {
@@ -75,7 +74,7 @@ void SystemSceneManager::Draw(IScreen& screen)
 
 		static StaticText32 text{};
 		snprintf(text.CharPtr(), text.Capacity(), "%d", average_fps.Sum());
-		DrawFunctions::DrawString(screen, p, text, WhiteColor, BlackColor, false, &Default_Font_7x7_small);
+		leto::graphics::DrawString(IScreen::ToHandle(&screen), p, text, nullptr);
 
 		p.x += 24;
 

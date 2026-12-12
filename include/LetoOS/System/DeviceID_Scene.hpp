@@ -16,7 +16,7 @@
 
 #include <Data/IDataCell.hpp>
 
-#include <UI/SettingsContainer.hpp>
+#include <LetoUI/Settings/SettingsContainer.hpp>
 
 class LETO_OS_EXPORT DeviceID_Scene : public IScene
 {

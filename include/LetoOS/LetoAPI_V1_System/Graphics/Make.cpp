@@ -6,6 +6,7 @@
 #include <cmath>
 #include <utility>
 #include <Graphics/IScreen.hpp>
+#include <Graphics/BitmapData.hpp>
 
 #include <LetoFunctions/Font.hpp>
 
@@ -456,6 +457,8 @@ static void FillScreen(LetoScreen_V1* screen, LetoColor_V1 color)
 }
 
 // ====================================================================================================
+
+#include <LetoOS/Graphics/GlyphFont.hpp>
 
 static void __DrawGlyph(IScreen& impl_screen, Point2_i point, const GlyphData &data, RGBColor bitmap_color)
 {

@@ -11,7 +11,7 @@ FileManager_Menu::FileManager_Menu(Point2_i position)
     left_level_up{ this, &FileManager_Menu::LevelUp },
     left_close{ this, &FileManager_Menu::Close }
 {
-    SetStyle(MenuStyle::STYLE_2, leto::font::FindFont(6, LFT_V1_MONO_NORMAL));
+    SetStyle(MenuStyle::STYLE_2, leto::font::FindFont(7, LFT_V1_MONO_NORMAL));
 
     left_level_up.Catch(SYSTEM_BTN_LEFT, BCM_SINGLE_PRESS);
     left_level_up.Enable();

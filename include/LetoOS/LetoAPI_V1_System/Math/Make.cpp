@@ -8,8 +8,6 @@ using namespace std;
 
 // ====================================================================================================
 
-#include <Graphics/DefaultFont.hpp>
-
 bool _isnanf_leto(float x) { return isnan(x); }
 bool _isinff_leto(float x) { return isinf(x); }
 

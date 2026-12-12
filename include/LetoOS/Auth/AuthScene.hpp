@@ -13,9 +13,12 @@
 #include <SceneManager/IScene.hpp>
 #include <SceneManager/ISceneBuilder.hpp>
 #include <UI/Menu/ParamMenu.hpp>
-#include <UI/Text/UI_Label.hpp>
 #include <LetoOS/Auth/Account_CreateScene.hpp>
 #include <LetoOS/System/DeviceID_Scene.hpp>
+
+#include <LetoUI/Text/UI_Label.hpp>
+
+NEW_LETO_UI_USING
 
 class LETO_OS_EXPORT AuthScene : public IScene
 {

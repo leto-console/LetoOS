@@ -17,7 +17,6 @@
 #include <stdint.h>
 #include <LetoOS/HAL_include/HAL.hpp>
 
-#include <Graphics/IFont.hpp>
 #include <Graphics/IDisplay.hpp>
 
 struct LETO_OS_EXPORT ST7735_HalDisplay : public IDisplay
