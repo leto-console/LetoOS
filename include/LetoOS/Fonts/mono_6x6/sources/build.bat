@@ -1,4 +1,4 @@
-set GENERATOR=%LETO_PATH%/LetoCore/Utils/fontmap2c.py
+set GENERATOR=%LETO_PATH%/LetoOS/utility/fontmap2c.py
 
 python3 %GENERATOR% mono_6x6_ascii.bmp mono_6x6_ascii
 python3 %GENERATOR% mono_6x6_rus.bmp mono_6x6_rus --skip-empty
