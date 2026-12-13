@@ -6,7 +6,7 @@ fontmap2c_test.py — тесты конвертера fontmap2c.py.
 Строит синтетические BMP-карты (чёрный глиф / белый фон / цветная рамка), гоняет
 их через run_pipeline и проверяет сетку, page-major-упаковку, полярность битов,
 имена символов и запись .h/.cpp. Блоки про TTF дополнительно работают на реальных
-скоммиченных картах include/Graphics/Fonts: advance, isFixedPitch, зазоры между
+скоммиченных картах include/LetoOS/Fonts: advance, isFixedPitch, зазоры между
 глифами, round-trip и опция --tracking.
 
 Запуск:  python3 fontmap2c_test.py        (код 0 — всё прошло, 1 — есть FAIL)
@@ -45,7 +45,7 @@ except ImportError:
 
 
 FONTS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                         'include', 'LetoOS', 'Graphics', 'Fonts')
+                         'include', 'LetoOS', 'Fonts')
 # пары, которые в исходных картах нарисованы вплотную к границе ячейки
 PROBLEM_PAIRS = {'rus': ('ДЦ', 'ЦЫ', 'дф'), 'ascii': ('%@', '~%')}
 
