@@ -50,54 +50,8 @@ protected:
     }
 };
 
-class StatusIndicator : public UI_Object
-{
-public:
-    struct StatusInfo
-    {
-        ExtDevice* device;
-        const LetoBitmap_V1* bm_ready;
-        const LetoBitmap_V1* bm_problems;
-        const LetoBitmap_V1* bm_not_connected;
-
-        bool* external_ready{};
-    };
-
-    StatusIndicator(UI_Object* parent, StatusInfo info) 
-        : UI_Object{{}, parent}, info{ info }
-    { }
-
-protected:
-    StatusInfo info{};
-
-    void ObjectDraw(LetoScreen_V1 *screen) override
-    {
-        if (info.device)
-        {
-            LetoColor_V1 color = GrayColor;
-            const LetoBitmap_V1* icon{};
-            if (info.device->GetStatus() == ExtDeviceStatus::READY &&
-                (!info.external_ready || *info.external_ready))
-            {
-                icon = info.bm_ready;
-                color = BlackColor;
-            }
-            else if (info.device->GetStatus() == ExtDeviceStatus::DISCONNECTED)
-            {
-                icon = info.bm_not_connected;
-            }
-            else
-            {
-                icon = info.bm_problems;
-            }
-            
-            Point2_i p = GetPosition();
-            leto_api_v1->Graphics->DrawBitmap(screen, p.x, p.y, icon, color, false);
-        }
-    }
-};
-
 #include <LetoOS/FatFs/FatFsMnt.hpp>
+#include <LetoOS/ExtDevice/UI/UI_ExtDeviceStatusIcon.hpp>
 
 class TopBar : public UI_Object
 {
@@ -118,19 +72,19 @@ public:
         AddChild(leto_new DottedLine{this, 21, 3});
 
         int ind_x = 108;
-        StatusIndicator::StatusInfo radio_info
+        UI_ExtDeviceStatusIcon::StatusInfo radio_info
         {
             nrf24l01_extdev,
             BitmapData::ToHandle(&BM_Radio_Default),
             BitmapData::ToHandle(&BM_Radio_Problems),
             BitmapData::ToHandle(&BM_Radio_NotConnected),
         };
-        StatusIndicator* radio_ind = leto_new StatusIndicator(this, radio_info);
+        UI_ExtDeviceStatusIcon* radio_ind = leto_new UI_ExtDeviceStatusIcon(this, radio_info);
         radio_ind->SetPosition({ind_x, 2});
         AddChild(radio_ind);
 
         ind_x += 16;
-        StatusIndicator::StatusInfo sd_info
+        UI_ExtDeviceStatusIcon::StatusInfo sd_info
         {
             sdcard_extdev,
             BitmapData::ToHandle(&BM_SD_Default),
@@ -138,7 +92,7 @@ public:
             BitmapData::ToHandle(&BM_SD_NotConnected),
             &fatfs_mounted
         };
-        StatusIndicator* sd_ind = leto_new StatusIndicator(this, sd_info);
+        UI_ExtDeviceStatusIcon* sd_ind = leto_new UI_ExtDeviceStatusIcon(this, sd_info);
         sd_ind->SetPosition({ind_x, 2});
         AddChild(sd_ind);
 
