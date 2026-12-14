@@ -223,3 +223,30 @@ static const uint8_t __static_BM_Create__[] = {
 };
 #include <Graphics/BitmapData.hpp>
 BitmapData BM_Create { 18, 18, __static_BM_Create__ };
+// Format: page-major (SSD1306-native), LSB = top pixel in page
+#include <stdint.h>
+// Bitmap 20×20 px (3 pages, 60 bytes)
+static const uint8_t __static_BM_Bound__[] = {
+  0b11111111, 0b11111111, 0b00001111,  // col 0 (top bits = rows 0..7, etc.)
+  0b11111111, 0b11111111, 0b00001111,  // col 1
+  0b01111111, 0b11100000, 0b00001111,  // col 2
+  0b00111111, 0b10000000, 0b00001111,  // col 3
+  0b00001111, 0b00000000, 0b00001111,  // col 4
+  0b00001111, 0b00000000, 0b00001111,  // col 5
+  0b00000111, 0b00000000, 0b00001110,  // col 6
+  0b00000011, 0b00000000, 0b00001100,  // col 7
+  0b00000011, 0b00000000, 0b00001100,  // col 8
+  0b00000011, 0b00000000, 0b00001100,  // col 9
+  0b00000011, 0b00000000, 0b00001100,  // col 10
+  0b00000011, 0b00000000, 0b00001100,  // col 11
+  0b00000011, 0b00000000, 0b00001100,  // col 12
+  0b00000111, 0b00000000, 0b00001110,  // col 13
+  0b00001111, 0b00000000, 0b00001111,  // col 14
+  0b00001111, 0b00000000, 0b00001111,  // col 15
+  0b00111111, 0b11000000, 0b00001111,  // col 16
+  0b01111111, 0b11100000, 0b00001111,  // col 17
+  0b11111111, 0b11111111, 0b00001111,  // col 18
+  0b11111111, 0b11111111, 0b00001111  // col 19
+};
+#include <Graphics/BitmapData.hpp>
+BitmapData BM_Bound { 20, 20, __static_BM_Bound__ };

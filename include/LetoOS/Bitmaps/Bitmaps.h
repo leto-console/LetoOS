@@ -52,3 +52,9 @@ extern BitmapData BM_Emoji_1F920;
 // Bitmap 18×18 px (3 pages, 54 bytes)
 #include <Graphics/BitmapData.hpp>
 extern BitmapData BM_Create;
+#pragma once
+// Format: page-major (SSD1306-native), LSB = top pixel in page
+#include <stdint.h>
+// Bitmap 20×20 px (3 pages, 60 bytes)
+#include <Graphics/BitmapData.hpp>
+extern BitmapData BM_Bound;
