@@ -34,7 +34,6 @@ public:
         path.SetXAlign(UI_XAlign::CENTER);
         path.SetFont(leto::font::FindFont(7, LFT_V1_MONO_NORMAL));
         path.Enable();
-        path.Show();
         //AddObject(&path);
 
         menu.InitDevice(sdcard_extdev);
