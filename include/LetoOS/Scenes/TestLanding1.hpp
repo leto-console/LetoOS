@@ -11,6 +11,7 @@
 #include <LetoUI/EXPERIMENTS/UI_Scene.hpp>
 
 #include <LetoOS/Auth/AuthHandler.hpp>
+#include <LetoOS/UI/UI_BottomBar.hpp>
 
 NEW_LETO_UI_BEGIN
 
@@ -22,7 +23,9 @@ public:
 
     SCENE_ONE_ARG_BUILDER(TestLanding1, UI_Object*)
 
-protected:    
+protected:
+    UI_BottomBar bottom_bar;
+
     void ObjectDraw(LetoScreen_V1* screen) override;
     bool ObjectOnEvent(const AppEvent& event) override;
     void ObjectLoop() override;
