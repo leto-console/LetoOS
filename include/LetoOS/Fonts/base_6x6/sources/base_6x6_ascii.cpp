@@ -2,8 +2,8 @@
  * Сгенерировано fontmap2c.py — НЕ РЕДАКТИРОВАТЬ ВРУЧНУЮ.
  * Источник: base_6x6_ascii.bmp (96x43 px, 24 bpp, BI_RGB, bottom-up)
  * Сетка: 7 горизонтальных линий x 17 вертикальных -> 6 строк x 16 столбцов
- * Внутренние размеры ячеек: width=[1, 2, 3, 4, 5, 6] px, height=[6] px
- * Глифов: 96, байт битмапов: 374
+ * Внутренние размеры ячеек: width=[2, 3, 4, 5, 6] px, height=[6] px
+ * Глифов: 96, байт битмапов: 380
  * Формат: page-major (SSD1306-native): pages=(height+7)/8,
  *         bitmap[x*pages + y/8], бит (1 << (y%8)); чёрный пиксель = 0, белый = 1.
  *         То есть 0x00 = столбец целиком чёрный, 0xFF = целиком белый.
@@ -246,9 +246,9 @@ static const uint8_t __glyph_base_6x6_ascii_28__[] = {
 	0xFF, 0xC4, 0xC4, 0xFF,
 };
 
-/* glyph [row=2 col=9] 1x6 px, pages=1, 1 bytes, EMPTY */
+/* glyph [row=2 col=9] 3x6 px, pages=1, 3 bytes */
 static const uint8_t __glyph_base_6x6_ascii_29__[] = {
-	0xFF,
+	0xE1, 0xFF, 0xE1,
 };
 
 /* glyph [row=2 col=10] 4x6 px, pages=1, 4 bytes */
@@ -406,9 +406,9 @@ static const uint8_t __glyph_base_6x6_ascii_48__[] = {
 	0xFE, 0xC8, 0xC8, 0xF0,
 };
 
-/* glyph [row=4 col=9] 1x6 px, pages=1, 1 bytes */
+/* glyph [row=4 col=9] 3x6 px, pages=1, 3 bytes */
 static const uint8_t __glyph_base_6x6_ascii_49__[] = {
-	0xFA,
+	0xE8, 0xFA, 0xE8,
 };
 
 /* glyph [row=4 col=10] 4x6 px, pages=1, 4 bytes */
@@ -501,9 +501,9 @@ static const uint8_t __glyph_base_6x6_ascii_5b__[] = {
 	0xC8, 0xF6, 0xE2,
 };
 
-/* glyph [row=5 col=12] 1x6 px, pages=1, 1 bytes */
+/* glyph [row=5 col=12] 3x6 px, pages=1, 3 bytes */
 static const uint8_t __glyph_base_6x6_ascii_5c__[] = {
-	0xFE,
+	0xC0, 0xFE, 0xC0,
 };
 
 /* glyph [row=5 col=13] 3x6 px, pages=1, 3 bytes */
@@ -571,7 +571,7 @@ const GlyphData __glyph_base_6x6_ascii__[96] = {
 	{ 4, 6, __glyph_base_6x6_ascii_26__ },    /* [38] row=2 col=6, pages=1, 4 bytes */
 	{ 4, 6, __glyph_base_6x6_ascii_27__ },    /* [39] row=2 col=7, pages=1, 4 bytes */
 	{ 4, 6, __glyph_base_6x6_ascii_28__ },    /* [40] row=2 col=8, pages=1, 4 bytes */
-	{ 1, 6, __glyph_base_6x6_ascii_29__ },    /* [41] row=2 col=9, pages=1, 1 bytes, empty */
+	{ 3, 6, __glyph_base_6x6_ascii_29__ },    /* [41] row=2 col=9, pages=1, 3 bytes */
 	{ 4, 6, __glyph_base_6x6_ascii_2a__ },    /* [42] row=2 col=10, pages=1, 4 bytes */
 	{ 4, 6, __glyph_base_6x6_ascii_2b__ },    /* [43] row=2 col=11, pages=1, 4 bytes */
 	{ 4, 6, __glyph_base_6x6_ascii_2c__ },    /* [44] row=2 col=12, pages=1, 4 bytes */
@@ -603,7 +603,7 @@ const GlyphData __glyph_base_6x6_ascii__[96] = {
 	{ 3, 6, __glyph_base_6x6_ascii_46__ },    /* [70] row=4 col=6, pages=1, 3 bytes */
 	{ 4, 6, __glyph_base_6x6_ascii_47__ },    /* [71] row=4 col=7, pages=1, 4 bytes */
 	{ 4, 6, __glyph_base_6x6_ascii_48__ },    /* [72] row=4 col=8, pages=1, 4 bytes */
-	{ 1, 6, __glyph_base_6x6_ascii_49__ },    /* [73] row=4 col=9, pages=1, 1 bytes */
+	{ 3, 6, __glyph_base_6x6_ascii_49__ },    /* [73] row=4 col=9, pages=1, 3 bytes */
 	{ 4, 6, __glyph_base_6x6_ascii_4a__ },    /* [74] row=4 col=10, pages=1, 4 bytes */
 	{ 4, 6, __glyph_base_6x6_ascii_4b__ },    /* [75] row=4 col=11, pages=1, 4 bytes */
 	{ 3, 6, __glyph_base_6x6_ascii_4c__ },    /* [76] row=4 col=12, pages=1, 3 bytes */
@@ -622,7 +622,7 @@ const GlyphData __glyph_base_6x6_ascii__[96] = {
 	{ 4, 6, __glyph_base_6x6_ascii_59__ },    /* [89] row=5 col=9, pages=1, 4 bytes */
 	{ 4, 6, __glyph_base_6x6_ascii_5a__ },    /* [90] row=5 col=10, pages=1, 4 bytes */
 	{ 3, 6, __glyph_base_6x6_ascii_5b__ },    /* [91] row=5 col=11, pages=1, 3 bytes */
-	{ 1, 6, __glyph_base_6x6_ascii_5c__ },    /* [92] row=5 col=12, pages=1, 1 bytes */
+	{ 3, 6, __glyph_base_6x6_ascii_5c__ },    /* [92] row=5 col=12, pages=1, 3 bytes */
 	{ 3, 6, __glyph_base_6x6_ascii_5d__ },    /* [93] row=5 col=13, pages=1, 3 bytes */
 	{ 4, 6, __glyph_base_6x6_ascii_5e__ },    /* [94] row=5 col=14, pages=1, 4 bytes */
 	{ 6, 6, __glyph_base_6x6_ascii_5f__ },    /* [95] row=5 col=15, pages=1, 6 bytes */
