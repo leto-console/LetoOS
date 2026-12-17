@@ -2,6 +2,8 @@
 
 #ifdef USE_HAL_DRIVER
 #include <LetoOS/HAL_include/HAL.hpp>
+#elif defined(__EMSCRIPTEN__)
+#include <emscripten.h>
 #elif defined(__WIN__)
 #include <Windows.h>
 #endif
@@ -21,6 +23,10 @@ void SystemRestart()
     {
         __NOP();
     }
+#elif defined(__EMSCRIPTEN__)
+    // В браузере «перезагрузка» — это перезагрузка страницы;
+    // состояние EEPROM сохраняется в localStorage до перезагрузки.
+    emscripten_run_script("window.location.reload()");
 #elif defined(__WIN__)
     ExitProcess(0);
 #endif
