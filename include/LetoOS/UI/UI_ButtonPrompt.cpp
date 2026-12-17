@@ -15,10 +15,10 @@ UI_ButtonPrompt::UI_ButtonPrompt(Point2_i size, UI_Object *parent, bool text_rig
     text_label.SetAlign(UI_XAlign::CENTER, UI_YAlign::CENTER);
     text_label.Setup(
         nullptr,
-        leto::font::FindFont(6, LFT_V1_MONO_NORMAL),
+        leto::font::FindFont(6, LFT_V1_BASE_NORMAL),
         BlackColor,
         TransparentColor,
-        {});
+        {2,2});
 
     if (text_right_side) AddLayer(&button);
     AddLayer(&text_label);

@@ -31,8 +31,8 @@ protected:
     UI_RoundedButton button{};
     UI_Label text_label{};
 
-    uint8_t input_id;
-    StaticTextView text;
+    uint8_t input_id{};
+    StaticTextView text{};
 
     void ObjectDraw(LetoScreen_V1* screen) override;
     bool ObjectOnEvent(const AppEvent& event) override;

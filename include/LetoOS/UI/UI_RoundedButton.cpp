@@ -47,13 +47,13 @@ void UI_RoundedButton::UpdatePressed()
         if (pressed)
         {
             circle.SetOutline(1);
-            circle.SetColor(BlackColor);
+            circle.SetMainColor(BlackColor);
             label.SetTextColor(BlackColor);
         }
         else
         {
             circle.SetOutline(0);
-            circle.SetColor(BlackColor);
+            circle.SetMainColor(BlackColor);
             label.SetTextColor(WhiteColor);
         }
         break;
@@ -62,11 +62,11 @@ void UI_RoundedButton::UpdatePressed()
     case 0:
         if (pressed)
         {
-            circle.SetColor(GrayColor);
+            circle.SetMainColor(GrayColor);
         }
         else
         {
-            circle.SetColor(BlackColor);
+            circle.SetMainColor(BlackColor);
         }
         break;
     }
