@@ -290,6 +290,20 @@ static void PlotEllipsePoints(IScreen& screen, int32_t cx, int32_t cy, int32_t x
     screen.PixelSet(cx - x, cy - y, color);
 }
 
+static void PlotEllipseLine(IScreen& screen, int32_t cx, int32_t cy, int32_t x, int32_t y, LetoColor_V1 color)
+{
+    DrawLine(IScreen::ToHandle(&screen), cx - x, cy + y, cx + x, cy + y, 1, color);
+    DrawLine(IScreen::ToHandle(&screen), cx - x, cy - y, cx + x, cy - y, 1, color);
+}
+
+static void PlotEllipse(IScreen& screen, int32_t cx, int32_t cy, int32_t x, int32_t y, LetoColor_V1 color, bool fill)
+{
+    if (fill)
+        PlotEllipseLine(screen, cx, cy, x, y, color);
+    else
+        PlotEllipsePoints(screen, cx, cy, x, y, color);
+}
+
 static void DrawEllipse(LetoScreen_V1* screen, int32_t centerX, int32_t centerY, int32_t width, int32_t height, int32_t thickness, LetoColor_V1 color)
 {
     if (!screen || width <= 0 || height <= 0 || !color.A) return;
@@ -303,74 +317,54 @@ static void DrawEllipse(LetoScreen_V1* screen, int32_t centerX, int32_t centerY,
     float b_f = static_cast<float>(b);
     float a_sq = a_f * a_f;
     float b_sq = b_f * b_f;
+    bool fill = (thickness == 0);
 
-    if (thickness == 0)
+    // Контур эллипса - Алгоритм средней точки
+    int32_t x = 0;
+    int32_t y = b;
+    
+    int64_t p1 = b_sq - (a_sq * b) + (a_sq / 4); 
+    int64_t dx = 0;
+    int64_t dy = 2 * a_sq * y;
+    
+    PlotEllipse(impl_screen, centerX, centerY, x, y, color, fill);
+    
+    while (dx < dy)
     {
-        // Заполненный эллипс (сканирование по Y)
-        for (int32_t y = -b; y <= b; ++y)
+        x++;
+        dx += 2 * b_sq;
+        
+        if (p1 < 0)
         {
-            float y_f = static_cast<float>(y);
-            // x^2 / a^2 + y^2 / b^2 = 1  =>  x = a * sqrt(1 - y^2/b^2)
-            float val = 1.0f - (y_f * y_f) / b_sq;
-            if (val < 0) val = 0;
-            
-            int32_t x_extent = static_cast<int32_t>(a_f * std::sqrt(val) + 0.5f);
-            
-            for (int32_t x = -x_extent; x <= x_extent; ++x)
-            {
-                impl_screen.PixelSet(centerX + x, centerY + y, color);
-            }
+            p1 += dx + b_sq;
         }
-    }
-    else
-    {
-        // Контур эллипса - Алгоритм средней точки
-        int32_t x = 0;
-        int32_t y = b;
-        
-        int64_t p1 = b_sq - (a_sq * b) + (a_sq / 4); 
-        int64_t dx = 0;
-        int64_t dy = 2 * a_sq * y;
-        
-        PlotEllipsePoints(impl_screen, centerX, centerY, x, y, color);
-        
-        while (dx < dy)
-        {
-            x++;
-            dx += 2 * b_sq;
-            
-            if (p1 < 0)
-            {
-                p1 += dx + b_sq;
-            }
-            else
-            {
-                y--;
-                dy -= 2 * a_sq;
-                p1 += dx - dy + b_sq;
-            }
-            PlotEllipsePoints(impl_screen, centerX, centerY, x, y, color);
-        }
-        
-        int64_t p2 = b_sq * (x + 0.5) * (x + 0.5) + a_sq * (y - 1) * (y - 1) - a_sq * b_sq;
-        
-        while (y > 0)
+        else
         {
             y--;
             dy -= 2 * a_sq;
-            
-            if (p2 > 0)
-            {
-                p2 += a_sq - dy;
-            }
-            else
-            {
-                x++;
-                dx += 2 * b_sq;
-                p2 += dx - dy + a_sq;
-            }
-            PlotEllipsePoints(impl_screen, centerX, centerY, x, y, color);
+            p1 += dx - dy + b_sq;
         }
+        PlotEllipse(impl_screen, centerX, centerY, x, y, color, fill);
+    }
+    
+    int64_t p2 = b_sq * (x + 0.5) * (x + 0.5) + a_sq * (y - 1) * (y - 1) - a_sq * b_sq;
+    
+    while (y > 0)
+    {
+        y--;
+        dy -= 2 * a_sq;
+        
+        if (p2 > 0)
+        {
+            p2 += a_sq - dy;
+        }
+        else
+        {
+            x++;
+            dx += 2 * b_sq;
+            p2 += dx - dy + a_sq;
+        }
+        PlotEllipse(impl_screen, centerX, centerY, x, y, color, fill);
     }
 }
 

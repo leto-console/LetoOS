@@ -7,6 +7,7 @@
 #pragma once
 
 #include <LetoOS/Fonts/base_6x6/base_6x6_font.hpp>
+#include <LetoOS/Fonts/base_7x7/base_7x7_font.hpp>
 #include <LetoOS/Fonts/mono_6x6/mono_6x6_font.hpp>
 #include <LetoOS/Fonts/mono_7x7/mono_7x7_font.hpp>
 
@@ -19,5 +20,6 @@ inline void InitFonts()
     Base_6x6_Font.Init();
     Mono_6x6_Font.Init();
 
+    Base_7x7_Font.Init();
     Mono_7x7_Font.Init();
 }
