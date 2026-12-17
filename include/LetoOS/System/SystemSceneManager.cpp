@@ -21,11 +21,11 @@ SystemSceneManager::SystemSceneManager() :
 	menu_hold_catcher{ this, &SystemSceneManager::OnMenuHolded },
 	menu_double_click_catcher{ this, &SystemSceneManager::OnMenuDoubleClick }
 {
-	menu_hold_catcher.Catch(SYSTEM_BTN_MENU, BCM_HOLD);
+	menu_hold_catcher.Catch(SYSTEM_BTN_MENU, _BCM_HOLD);
 	menu_hold_catcher.SetHoldTime(200);
 	menu_hold_catcher.Enable();
 
-	menu_double_click_catcher.Catch(SYSTEM_BTN_MENU, BCM_DOUBLE_CLICK);
+	menu_double_click_catcher.Catch(SYSTEM_BTN_MENU, _BCM_DOUBLE_CLICK);
 	menu_double_click_catcher.Enable();
 
 	VirtualConsole::Instance().Disable();

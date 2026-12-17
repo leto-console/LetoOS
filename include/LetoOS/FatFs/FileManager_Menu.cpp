@@ -13,10 +13,10 @@ FileManager_Menu::FileManager_Menu(Point2_i position)
 {
     SetStyle(MenuStyle::STYLE_2, leto::font::FindFont(7, LFT_V1_MONO_NORMAL));
 
-    left_level_up.Catch(SYSTEM_BTN_LEFT, BCM_SINGLE_PRESS);
+    left_level_up.Catch(SYSTEM_BTN_LEFT, _BCM_SINGLE_PRESS);
     left_level_up.Enable();
     
-    left_close.Catch(SYSTEM_BTN_LEFT, BCM_HOLD);
+    left_close.Catch(SYSTEM_BTN_LEFT, _BCM_HOLD);
     left_close.SetHoldTime(1500);
     left_close.Enable();
 }
