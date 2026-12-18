@@ -48,6 +48,10 @@ jobs:
     - name: Set up Emscripten (Web)
       if: matrix.preset == 'web-release'
       uses: mymindstorm/setup-emsdk@v14
+      with:
+        # Закреплено: свежие libc++ больше не подтягивают <type_traits>
+        # транзитивно, и LetoCore/ISceneBuilder.hpp не собирается.
+        version: 3.1.69
 
     - name: Install Arm GNU Toolchain (Linux)
       if: startsWith(matrix.preset, 'stm32')
