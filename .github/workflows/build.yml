@@ -49,9 +49,7 @@ jobs:
       if: matrix.preset == 'web-release'
       uses: mymindstorm/setup-emsdk@v14
       with:
-        # Закреплено: свежие libc++ больше не подтягивают <type_traits>
-        # транзитивно, и LetoCore/ISceneBuilder.hpp не собирается.
-        version: 3.1.69
+        version: latest
 
     - name: Install Arm GNU Toolchain (Linux)
       if: startsWith(matrix.preset, 'stm32')
@@ -72,13 +70,9 @@ jobs:
       uses: ilammy/msvc-dev-cmd@v1
 
     - name: Configure CMake
-      env:
-        EM_CACHE: ${{ matrix.preset == 'web-release' && '/tmp/emcache' || '' }}
       run: cmake --preset ${{ matrix.preset }}
 
     - name: Build Firmware
-      env:
-        EM_CACHE: ${{ matrix.preset == 'web-release' && '/tmp/emcache' || '' }}
       run: cmake --build --preset ${{ matrix.preset }}
 
     # Сборка идёт без LETO_PATH: зависимости приходят через FetchContent из
