@@ -18,10 +18,12 @@
 
 #endif
 
-#ifdef _WIN32
+#if defined(_WIN32)
 #include <cstdio>
 #include <stdexcept>
 #include <cstring>
+#elif !defined(__EMSCRIPTEN__)
+#include <cstdio>
 #endif
 
 #include "LetoOSExport.h"
@@ -37,7 +39,9 @@ protected:
 	uint8_t* memory{};
 	std::string filename;
 
+#ifndef __EMSCRIPTEN__
 	FILE* file_handle{};
+#endif
 #endif
 	
 	uint8_t addr_size;

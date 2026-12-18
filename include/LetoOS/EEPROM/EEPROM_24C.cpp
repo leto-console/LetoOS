@@ -11,8 +11,13 @@
 #include <stdexcept>
 #include <cstdio>
 
+#ifdef __EMSCRIPTEN__
+#include <emscripten.h>
+#include <string>
+#endif
+
 // POSIX-заголовки для fsync/fileno (Linux, macOS, Android/Termux)
-#if defined(__TERMUX__) && !defined(_WIN32) || defined(__LINUX__)
+#if !defined(__EMSCRIPTEN__) && (defined(__TERMUX__) && !defined(_WIN32) || defined(__LINUX__))
 #include <unistd.h>      // fsync(), fileno()
 #define USE_POSIX_FILE_SYNC
 #endif
@@ -32,6 +37,67 @@ EEPROM_24C::EEPROM_24C(I2C_HandleTypeDef* hi2c, uint32_t size_bytes) :
 		hi2c{ hi2c }, size_bytes{ size_bytes }
 {
 	addr_size = (size_bytes == 32768 ? 2 : 1);
+}
+#elif defined(__EMSCRIPTEN__)
+// ========== Эмуляция через localStorage браузера ==========
+// В Emscripten файловая система MEMFS живёт в памяти и теряется при
+// перезагрузке страницы, поэтому буфер сохраняется в window.localStorage
+// в base64. Ключ выводится из имени файла, чтобы разные EEPROM не
+// перемешивались.
+EEPROM_24C::EEPROM_24C(uint32_t size_bytes, const std::string& filename) :
+	filename{ filename }, size_bytes { size_bytes }
+{
+	addr_size = (size_bytes == 32768 ? 2 : 1);
+
+	memory = new uint8_t[size_bytes]();
+
+	// Пытаемся загрузить сохранённое значение; в C++ заполняем буфер
+	// прямо в HEAPU8, чтобы не тащить base64-декодер в код.
+	int loaded = EM_ASM_INT({
+		try {
+			var v = localStorage.getItem("leto.eeprom." + UTF8ToString($1));
+			if (!v) return 0;
+			var bin = atob(v);
+			var n = Math.min(bin.length, $2);
+			for (var i = 0; i < n; i++) HEAPU8[$0 + i] = bin.charCodeAt(i);
+			return n;
+		} catch (e) {
+			return 0;
+		}
+	}, memory, filename.c_str(), size_bytes);
+
+	if (loaded <= 0) {
+		// Сохранённого значения нет — сохраняем нулевой буфер,
+		// чтобы ключ существовал сразу после создания.
+		SyncFile();
+	}
+}
+
+EEPROM_24C::~EEPROM_24C()
+{
+	if (memory) {
+		SyncFile();
+		delete[] memory;
+		memory = nullptr;
+	}
+}
+
+void EEPROM_24C::SyncFile() const
+{
+	if (!memory) return;
+
+	EM_ASM({
+		try {
+			var bytes = HEAPU8.subarray($0, $0 + $1);
+			var bin = "";
+			var chunk = 0x8000;
+			for (var i = 0; i < bytes.length; i += chunk) {
+				bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+			}
+			localStorage.setItem("leto.eeprom." + UTF8ToString($2), btoa(bin));
+		} catch (e) {
+		}
+	}, memory, size_bytes, filename.c_str());
 }
 #else
 // ========== Эмуляция через файл (Windows / Linux / Termux) ==========
@@ -169,11 +235,15 @@ void EEPROM_24C::Write(uint8_t page, uint16_t startByte, const void* data, uint1
 	// Копируем в кэш
 	memcpy(memory + addr, data, length);
 
+#ifdef __EMSCRIPTEN__
+	SyncFile(); // Сохранение в localStorage
+#else
 	// Синхронизируем с файлом
 	fseek(file_handle, addr, SEEK_SET);
 	fwrite(memory + addr, 1, length, file_handle);
 	fflush(file_handle);
 	SyncFile(); // ✅ Универсальная синхронизация
+#endif
 #endif
 }
 

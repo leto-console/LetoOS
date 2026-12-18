@@ -30,6 +30,9 @@ jobs:
           - preset: "macos-debug"
             os: macos-latest
             test: true
+          - preset: "web-release"
+            os: ubuntu-latest
+            test: false
     runs-on: ${{ matrix.os }}
 
     steps:
@@ -41,6 +44,12 @@ jobs:
       run: |
         sudo apt-get update
         sudo apt-get install -y ninja-build libsdl2-dev
+
+    - name: Set up Emscripten (Web)
+      if: matrix.preset == 'web-release'
+      uses: mymindstorm/setup-emsdk@v14
+      with:
+        version: latest
 
     - name: Install Arm GNU Toolchain (Linux)
       if: startsWith(matrix.preset, 'stm32')

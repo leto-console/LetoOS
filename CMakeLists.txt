@@ -113,8 +113,15 @@ elseif (${PRESET_DEFINE_MACRO} STREQUAL "__WIN__")
 elseif (${PRESET_DEFINE_MACRO} STREQUAL "__LINUX__")
 
     # Ветка обслуживает Unix-бэкенд, включая macOS (ADR 0003).
-    find_package(SDL2 REQUIRED CONFIG)
-    target_link_libraries(${PROJECT_NAME} PUBLIC SDL2::SDL2 ${CMAKE_DL_LIBS})
+    if(EMSCRIPTEN)
+        # В Emscripten SDL2 подключается как порт (-sUSE_SDL=2),
+        # внешний CMake-пакет SDL2 не требуется.
+        target_compile_options(${PROJECT_NAME} PUBLIC "-sUSE_SDL=2")
+        target_link_options(${PROJECT_NAME} PUBLIC "-sUSE_SDL=2")
+    else()
+        find_package(SDL2 REQUIRED CONFIG)
+        target_link_libraries(${PROJECT_NAME} PUBLIC SDL2::SDL2 ${CMAKE_DL_LIBS})
+    endif()
 
 endif ()
 
