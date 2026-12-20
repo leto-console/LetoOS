@@ -6,7 +6,7 @@
 NEW_LETO_UI_USING
 
 UI_ButtonPrompt::UI_ButtonPrompt(Point2_i size, UI_Object *parent, bool text_right_side)
-    : UI_Container{ size, parent, UI_ContainerType::Horizontal },
+    : UI_Container{ size, parent, UI_OrientationType::Horizontal },
     button{ {13, 13}, this },
     text_label{ {}, this }
 {

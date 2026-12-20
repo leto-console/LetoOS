@@ -16,10 +16,7 @@ NEW_LETO_UI_USING
 SystemUI_MainScene::SystemUI_MainScene(ISceneManager *manager, UI_Object *parent)
     : UI_Scene{ {}, parent, manager }, button_info{ parent->GetAllocator() }, bottom_bar{ this, 16 }
 {
-    AddChild(leto_new UI_TopBar(this));
-    AddChild(&bottom_bar);
-
-    main_menu = leto_new UI_Container({140, 128-45}, this, UI_ContainerType::Vertical );
+    main_menu = leto_new UI_Menu({140, 128-45}, this, UI_OrientationType::Vertical );
     main_menu->InitBaseCatchers();
     main_menu->EncoderCatch(SYSTEM_ENC_MAIN);
     main_menu->SetAlign(UI_XAlign::CENTER, UI_YAlign::TOP);
@@ -27,6 +24,9 @@ SystemUI_MainScene::SystemUI_MainScene(ISceneManager *manager, UI_Object *parent
     main_menu->SetMargin(4);
     main_menu->Select();
     AddChild(main_menu, true);
+
+    AddChild(leto_new UI_TopBar(this));
+    AddChild(&bottom_bar);
 
     //AddButton("ИГРОВОЙ ЦЕНТР", "ИГРАТЬ");
     //AddButton("АККАУНТ");
@@ -54,12 +54,14 @@ UI_LabelButton* SystemUI_MainScene::AddButton(StaticTextView text, StaticTextVie
 
     button->InitBaseCatchers();
     button->ButtonCatchClick(SYSTEM_BTN_RIGHT);
-    button->SetTextColor(BlackColor);
-    button->SetBackroundColor(WhiteColor);
-    button->SetFont(leto::font::FindFont(7, LFT_V1_BASE_NORMAL));
-    button->SetStyle({2,2});
-    button->SetText(text);
     button->SetAlign(UI_XAlign::CENTER, UI_YAlign::CENTER);
+    button->Setup(
+        text,
+        leto::font::FindFont(7, LFT_V1_BASE_NORMAL),
+        BlackColor,
+        WhiteColor,
+        {2, 2}
+    );
     button->Enable();
 
     main_menu->AddLayer(button);

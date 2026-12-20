@@ -8,12 +8,12 @@
 
 #include "LetoOSExport.h"
 
-#include <LetoUI/EXPERIMENTS/UI_Scene.hpp>
-
 #include <LetoOS/UI/UI_BottomBar.hpp>
 
-#include <LetoUI/Base/UI_Container.hpp>
 #include <LetoUI/Input/UI_LabelButton.hpp>
+#include <LetoUI/Layout/UI_Container.hpp>
+#include <LetoUI/Layout/UI_Scene.hpp>
+#include <LetoUI/Menu/UI_Menu.hpp>
 
 NEW_LETO_UI_BEGIN
 
@@ -32,7 +32,7 @@ protected:
     };
     List<ButtonInfo> button_info;
 
-    UI_Container* main_menu;
+    UI_Menu* main_menu;
     UI_BottomBar bottom_bar;
 
     UI_LabelButton* AddButton(StaticTextView text, StaticTextView press_text = {}, ICaller* caller = nullptr);

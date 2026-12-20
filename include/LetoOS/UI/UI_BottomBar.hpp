@@ -9,13 +9,12 @@
 #include "LetoOSExport.h"
 
 #include <LetoUI/Base/UI_Object.hpp>
-#include <LetoUI/EXPERIMENTS/UI_Scene.hpp>
 
 #include <LetoOS/UI/UI_ButtonPrompt.hpp>
 
 NEW_LETO_UI_BEGIN
 
-class UI_BottomBar : public UI_Object
+class LETO_OS_EXPORT UI_BottomBar : public UI_Object
 {
 public:
     UI_BottomBar(UI_Object* parent, int height);
