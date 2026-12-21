@@ -13,7 +13,7 @@
 #include <UI/Menu/ParamMenu.hpp>
 #include <LetoOS/SDCard/SDCard_ExtDevice.hpp>
 
-class LETO_OS_EXPORT FileManager_Menu : public ParamMenu<uint8_t, 8>
+class LETO_OS_EXPORT FileManager_Menu : public ParamMenu<uint8_t, 12>
 {
 	// param - flags
 	enum : uint8_t
