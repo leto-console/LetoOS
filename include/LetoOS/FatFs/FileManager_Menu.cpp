@@ -7,7 +7,7 @@
 #include <LetoFunctions/Font.hpp>
 
 FileManager_Menu::FileManager_Menu(Point2_i position)
-    : ParamMenu<uint8_t, 8>{ 8, position, true },
+    : ParamMenu<uint8_t, 12>{ 12, position, true },
     left_level_up{ this, &FileManager_Menu::LevelUp },
     left_close{ this, &FileManager_Menu::Close }
 {
@@ -164,7 +164,7 @@ RGBColor FileManager_Menu::GetColor(int idx) const
 
 bool FileManager_Menu::ProcessInput(const AppEvent &event)
 {
-    if (ParamMenu<uint8_t, 8>::ProcessInput(event))
+    if (ParamMenu<uint8_t, 12>::ProcessInput(event))
         return true;
     
     if (left_close.MainProcessInput(event) + 
@@ -176,7 +176,7 @@ bool FileManager_Menu::ProcessInput(const AppEvent &event)
 
 void FileManager_Menu::Loop()
 {
-    ParamMenu<uint8_t, 8>::Loop();
+    ParamMenu<uint8_t, 12>::Loop();
     left_close.MainLoop();
     left_level_up.MainLoop();
 
