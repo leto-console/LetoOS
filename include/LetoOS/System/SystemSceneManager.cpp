@@ -1,4 +1,5 @@
 #include <LetoOS/System/SystemSceneManager.hpp>
+#include <Graphics/Invalidation.hpp>
 #include <LetoOS/Time/TimeUtils.hpp>
 
 #include <cstdio>
@@ -25,6 +26,11 @@ SystemSceneManager::SystemSceneManager() :
 
 	VirtualConsole::Instance().Disable();
 	VirtualConsole::Instance().ResetViewed();
+
+	leto::graphics::SetInvalidationHandler([](const Rect_i& rect)
+	{
+		SystemSceneManager::Instance().InvalidateRect(rect);
+	});
 }
 
 void SystemSceneManager::OnMenuHolded()
