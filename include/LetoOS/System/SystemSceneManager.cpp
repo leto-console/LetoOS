@@ -108,6 +108,11 @@ void SystemSceneManager::OnFrameRendered()
         frame_region.Clear();
 }
 
+bool SystemSceneManager::HasPendingDirty() const
+{
+        return full_redraw || dirty.Overflow() || !dirty.IsEmpty();
+}
+
 static bool IntersectRect(const Rect_i& a, const Rect_i& b, Rect_i& out)
 {
         const int x1 = a.pos.x > b.pos.x ? a.pos.x : b.pos.x;
@@ -159,11 +164,10 @@ void SystemSceneManager::Draw(IScreen& screen)
                 }
                 else
                 {
-                        Rect_i clipped;
+                        // Области кадра хранятся без привязки к экрану: при проходе по тайлам
+                        // каждый тайл отрисует своё пересечение с viewport
                         for (const Rect_i& r : dirty.Rects())
-                                if (IntersectRect(r, viewport, clipped))
-                                        frame_region.Add(clipped);
-                        frame_region.MergeIfProfitable();
+                                frame_region.Add(r);
                 }
 
                 // Захваченные области уходят в кадр; новые инвалидации останутся на следующий
@@ -178,8 +182,10 @@ void SystemSceneManager::Draw(IScreen& screen)
         }
         else
         {
+                Rect_i clipped;
                 for (const Rect_i& r : frame_region.Rects())
-                        DrawClipped(screen, r);
+                        if (IntersectRect(r, viewport, clipped))
+                                DrawClipped(screen, clipped);
         }
 
         VirtualConsole::Instance().MainDraw(screen);

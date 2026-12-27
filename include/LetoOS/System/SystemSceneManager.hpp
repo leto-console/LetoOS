@@ -89,6 +89,9 @@ public:
 	/// @brief Кадр отправлен на экран: сбросить dirty-состояние
 	void OnFrameRendered();
 
+	/// @brief Есть ли что перерисовывать (проверяется перед проходом по тайлам)
+	bool HasPendingDirty() const;
+
 	void OnSceneChanged() override;
 
 	void Loop() override;

@@ -56,6 +56,17 @@ private:
         int setCount{};
 };
 
+class TileScreen : public CountingScreen
+{
+public:
+        explicit TileScreen(Rect_i viewport) : viewport_{ viewport } { }
+
+        Rect_i Viewport() const override { return viewport_; }
+
+private:
+        Rect_i viewport_;
+};
+
 class CountingScene : public IScene
 {
 public:
@@ -148,6 +159,61 @@ TEST_F(TestSystemSceneManagerDirty, InvalidateRectDrawsOnlyThatRect)
         EXPECT_EQ(screen.At(39, 59), BlueColor);
         EXPECT_EQ(screen.At(9, 20), RedColor);
         EXPECT_EQ(screen.At(40, 59), RedColor);
+
+        manager.OnFrameRendered();
+}
+
+TEST_F(TestSystemSceneManagerDirty, HasPendingDirtyReflectsState)
+{
+        manager.Draw(screen);
+        manager.OnFrameRendered();
+        EXPECT_FALSE(manager.HasPendingDirty());
+
+        manager.InvalidateRect(MakeRect(1, 1, 2, 2));
+        EXPECT_TRUE(manager.HasPendingDirty());
+
+        manager.InvalidateAll();
+        EXPECT_TRUE(manager.HasPendingDirty());
+}
+
+TEST_F(TestSystemSceneManagerDirty, DirtyRectIsClippedToTileViewport)
+{
+        TileScreen tile{ MakeRect(0, 0, 160, 32) };
+
+        manager.Draw(tile);
+        manager.OnFrameRendered();
+        tile.FillScreen(RedColor);
+        tile.ResetCounts();
+
+        // Пересечение с тайлом — [10, 20) × [10, 40) ∩ тайл [0, 32) = [10, 20) × [10, 32)
+        manager.InvalidateRect(MakeRect(10, 10, 10, 30));
+        manager.Draw(tile);
+
+        EXPECT_EQ(tile.FillCount(), 0);
+        EXPECT_EQ(tile.At(10, 10), BlueColor);
+        EXPECT_EQ(tile.At(19, 31), BlueColor);
+        EXPECT_EQ(tile.At(9, 10), RedColor);
+        EXPECT_EQ(tile.At(20, 10), RedColor);
+        EXPECT_EQ(tile.At(10, 32), RedColor);
+
+        manager.OnFrameRendered();
+}
+
+TEST_F(TestSystemSceneManagerDirty, TileWithoutIntersectionDrawsNothing)
+{
+        TileScreen tile{ MakeRect(0, 0, 160, 32) };
+
+        manager.Draw(tile);
+        manager.OnFrameRendered();
+        tile.FillScreen(RedColor);
+        tile.ResetCounts();
+
+        manager.InvalidateRect(MakeRect(10, 40, 10, 10));
+        manager.Draw(tile);
+
+        EXPECT_EQ(tile.FillCount(), 0);
+        EXPECT_EQ(tile.SetCount(), 0);
+        EXPECT_EQ(tile.At(10, 40), RedColor);
 
         manager.OnFrameRendered();
 }
