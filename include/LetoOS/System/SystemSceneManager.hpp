@@ -23,6 +23,8 @@
 #include <Data/RingFIFO_Static.hpp>
 
 #include <Graphics/IDrawer.hpp>
+#include <Graphics/DirtyRegion.hpp>
+#include <Graphics/ClippedScreen.hpp>
 #include <LetoOS/GamesSupport/GameCenter.hpp>
 #include <LetoOS/TaskHandler/PriorityTaskSheduler.hpp>
 
@@ -52,6 +54,19 @@ protected:
 	ButtonCatcher<SystemSceneManager> menu_hold_catcher;			/// Обработчик зажатия системной клавиши Меню
 	ButtonCatcher<SystemSceneManager> menu_double_click_catcher;	/// Обработчик двойного нажатия системной клавиши Меню
 
+	// ======================================== Dirty rectangles ========================================
+
+	DirtyRegion dirty;             ///< Области, требующие перерисовки к следующему кадру
+	DirtyRegion frame_region;      ///< Области, отрисовываемые в текущем кадре
+	bool full_redraw{ true };      ///< Требуется полная перерисовка кадра
+	bool frame_active{};           ///< Кадр уже начат (между тайлами одного Render)
+	bool frame_full{};             ///< Текущий кадр рисуется целиком
+
+	int last_width{};
+	int last_height{};
+
+	// ===============================================================================================
+
 	//===========================================================================================
 	void OnMenuHolded();
 	void OnMenuDoubleClick();
@@ -64,6 +79,17 @@ public:
 	}
 
 	void EnableFPS(bool enable = true);
+
+	/// @brief Добавить область к перерисовке следующего кадра
+	void InvalidateRect(const Rect_i& rect);
+
+	/// @brief Запросить полную перерисовку следующего кадра
+	void InvalidateAll();
+
+	/// @brief Кадр отправлен на экран: сбросить dirty-состояние
+	void OnFrameRendered();
+
+	void OnSceneChanged() override;
 
 	void Loop() override;
 	void Draw(IScreen& screen) override;
