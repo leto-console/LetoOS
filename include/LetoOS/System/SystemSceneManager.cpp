@@ -50,6 +50,7 @@ void SystemSceneManager::Loop()
 	menu_hold_catcher.MainLoop();
 	menu_double_click_catcher.MainLoop();
 	SceneManager::Loop();
+     UpdateFPSOverlay();
 }
 
 #include <LetoFunctions/Draw.hpp>
@@ -88,13 +89,17 @@ void SystemSceneManager::EnableFPS(bool enable)
 {
         enable_fps = enable;
         fps_timer.Start(100);
+        fps_overlay_shown = false;
+        fps_overlay_text = StaticText32{};
         SetDebugMode(enable);
         InvalidateAll();
 }
 
 void SystemSceneManager::InvalidateRect(const Rect_i& rect)
 {
-        if (full_redraw)
+        // Инвалидации, пришедшие во время отрисовки кадра (например, от FPS-оверлея),
+        // не должны порождать вечный цикл перерисовки
+        if (full_redraw || frame_active)
                 return;
         dirty.Add(rect);
         if (dirty.Overflow())
@@ -109,6 +114,8 @@ void SystemSceneManager::InvalidateAll()
 
 void SystemSceneManager::OnFrameRendered()
 {
+        if (enable_fps)
+                frames_count++;
         frame_active = false;
         frame_full = false;
         frame_region.Clear();
@@ -135,6 +142,106 @@ static bool IntersectRect(const Rect_i& a, const Rect_i& b, Rect_i& out)
         return true;
 }
 
+static float CapacityPercentage(const ICapacity* object)
+{
+        return object ? object->GetPercentage() : 0.0f;
+}
+
+Rect_i SystemSceneManager::FPSOverlayRect(int width, int height)
+{
+        const int overlay_width = width < 144 ? width : 144;
+        const int y = height > 16 ? height - 16 : 0;
+        return Rect_i(Point2_i(0, y), Point2_i(overlay_width, height - y));
+}
+
+void SystemSceneManager::UpdateFPSOverlay()
+{
+        if (!enable_fps)
+        {
+                if (fps_overlay_shown)
+                {
+                        fps_overlay_shown = false;
+                        fps_overlay_text = StaticText32{};
+                        InvalidateAll();
+                }
+                return;
+        }
+
+        if (fps_timer.Expired())
+        {
+                average_fps.Push(frames_count);
+                frames_count = 0;
+                fps_timer.Start();
+        }
+
+        static StaticText32 text{};
+        snprintf(text.CharPtr(), text.Capacity(), "%d", average_fps.Sum());
+
+        const float caps[4]
+        {
+                CapacityPercentage(&SystemAllocator),
+                CapacityPercentage(&common_allocator),
+                CapacityPercentage(&EternalAllocator),
+                CapacityPercentage(&builder_allocator),
+        };
+
+        bool changed = !fps_overlay_shown || !(text == fps_overlay_text);
+        for (int i = 0; i < 4; ++i)
+                if (caps[i] != fps_capacity_prev[i])
+                        changed = true;
+
+        if (!changed)
+                return;
+
+        fps_overlay_text = text;
+        fps_overlay_shown = true;
+        for (int i = 0; i < 4; ++i)
+                fps_capacity_prev[i] = caps[i];
+
+        // При смене значения перерисовывается только полоса FPS-оверлея
+        if (last_width && last_height)
+                InvalidateRect(FPSOverlayRect(last_width, last_height));
+        else
+                InvalidateAll();
+}
+
+void SystemSceneManager::DrawFPSOverlay(IScreen& screen)
+{
+        // TODO:: support for SSD1306
+        Point2_i p = { 0, screen.Height() - 8 };
+
+        static StaticText32 text{};
+        snprintf(text.CharPtr(), text.Capacity(), "%d", average_fps.Sum());
+        leto::graphics::DrawString(IScreen::ToHandle(&screen), p, text, nullptr);
+
+        p.x += 24;
+
+        Point2_i offsets[4]
+        {
+                {0,0},
+                {30,0},
+                {60,0},
+                {90,0},
+        };
+
+        {
+                static CapacityIndicatorUI capacity{p + offsets[0], {20, 5}, &SystemAllocator, "S"};
+                capacity.Draw(screen);
+        }
+        {
+                static CapacityIndicatorUI capacity{p + offsets[1], {20, 5}, &common_allocator, "C"};
+                capacity.Draw(screen);
+        }
+        {
+                static CapacityIndicatorUI capacity{p + offsets[2], {20, 5}, &EternalAllocator, "E"};
+                capacity.Draw(screen);
+        }
+        {
+                static CapacityIndicatorUI capacity{p + offsets[3], {20, 5}, &builder_allocator, "B"};
+                capacity.Draw(screen);
+        }
+}
+
 void SystemSceneManager::Draw(IScreen& screen)
 {
         const Rect_i viewport = screen.Viewport();
@@ -150,8 +257,9 @@ void SystemSceneManager::Draw(IScreen& screen)
 
         const Rect_i screen_rect = Rect_i(Point2_i(0, 0), Point2_i(width, height));
 
-        // Оверлеи (FPS, виртуальная консоль) и запущенная игра требуют полного кадра
-        if (enable_fps || VirtualConsole::Instance().IsActive() || CurrentLoadedApp)
+        // Виртуальная консоль и запущенная игра требуют полного кадра;
+        // FPS-оверлей рисуется по dirty-области своей полосы
+        if (VirtualConsole::Instance().IsActive() || CurrentLoadedApp)
                 InvalidateAll();
 
         // Кадр уже начат (проход по тайлам одного Render): повторяем ту же область
@@ -199,45 +307,22 @@ void SystemSceneManager::Draw(IScreen& screen)
         if (!enable_fps)
                 return;
 
-        frames_count++;
-        if (fps_timer.Expired())
+        const Rect_i overlay = FPSOverlayRect(width, height);
+
+        if (frame_full)
         {
-                average_fps.Push(frames_count);
-                frames_count = 0;
-                fps_timer.Start();
+                DrawFPSOverlay(screen);
+                return;
         }
 
-        // TODO:: support for SSD1306
-        Point2_i p = { 0, 128-8 };
-
-        static StaticText32 text{};
-        snprintf(text.CharPtr(), text.Capacity(), "%d", average_fps.Sum());
-        leto::graphics::DrawString(IScreen::ToHandle(&screen), p, text, nullptr);
-
-        p.x += 24;
-
-        Point2_i offsets[4]
+        Rect_i frame_rect, overlay_rect;
+        for (const Rect_i& r : frame_region.Rects())
         {
-                {0,0},
-                {30,0},
-                {60,0},
-                {90,0},
-        };
-
-        {
-                static CapacityIndicatorUI capacity{p + offsets[0], {20, 5}, &SystemAllocator, "S"};
-                capacity.Draw(screen);
-        }
-        {
-                static CapacityIndicatorUI capacity{p + offsets[1], {20, 5}, &common_allocator, "C"};
-                capacity.Draw(screen);
-        }
-        {
-                static CapacityIndicatorUI capacity{p + offsets[2], {20, 5}, &EternalAllocator, "E"};
-                capacity.Draw(screen);
-        }
-        {
-                static CapacityIndicatorUI capacity{p + offsets[3], {20, 5}, &builder_allocator, "B"};
-                capacity.Draw(screen);
+                if (!IntersectRect(r, viewport, frame_rect))
+                        continue;
+                if (!IntersectRect(frame_rect, overlay, overlay_rect))
+                        continue;
+                ClippedScreen clipped(&screen, overlay_rect);
+                DrawFPSOverlay(clipped);
         }
 }

@@ -21,6 +21,7 @@
 #include <utility>
 
 #include <Data/RingFIFO_Static.hpp>
+#include <Data/StaticText.hpp>
 
 #include <Graphics/IDrawer.hpp>
 #include <Graphics/DirtyRegion.hpp>
@@ -51,6 +52,9 @@ protected:
 	RingFIFO_Static<short, 10> average_fps;
 	short frames_count = 0;
 	bool enable_fps{};
+	StaticText32 fps_overlay_text{};		///< Последний показанный текст FPS-оверлея
+	bool fps_overlay_shown{};			///< FPS-оверлей уже нарисован
+	float fps_capacity_prev[4]{};			///< Прошлые заполнения индикаторов ёмкости
 	ButtonCatcher<SystemSceneManager> menu_hold_catcher;			/// Обработчик зажатия системной клавиши Меню
 	ButtonCatcher<SystemSceneManager> menu_double_click_catcher;	/// Обработчик двойного нажатия системной клавиши Меню
 
@@ -93,6 +97,15 @@ public:
 	bool HasPendingDirty() const;
 
 	void OnSceneChanged() override;
+
+	/// @brief Опрос FPS-метра: при изменении текста инвалидирует только область оверлея
+	void UpdateFPSOverlay();
+
+	/// @brief Отрисовать FPS-оверлей в экран/окно (Canvas-FPS)
+	void DrawFPSOverlay(IScreen& screen);
+
+	/// @brief Прямоугольник FPS-оверлея (нижняя полоса экрана)
+	static Rect_i FPSOverlayRect(int width, int height);
 
 	void Loop() override;
 	void Draw(IScreen& screen) override;
