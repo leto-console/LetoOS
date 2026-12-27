@@ -17,11 +17,13 @@
 #include <stdint.h>
 
 #include <Graphics/IScreen.hpp>
+#include <Data/Rect.hpp>
 
 struct LETO_OS_EXPORT ST7735_Screen : public IScreen
 {
 protected:
 	int area_x{}, area_y{};
+	uint32_t written{};             ///< Пикселей записано с последнего ResetWritten()
 
 public:
 	enum {
@@ -40,8 +42,16 @@ public:
 	/// Задать область отрисовки (размером 160 на 32)
 	void SetArea(int x, int y);
 
+	/// Сбросить счётчик записанных пикселей (пустой тайл не отправляется по SPI)
+	void ResetWritten() { written = 0; }
+	uint32_t Written() const { return written; }
+
 	int Width() const override { return ST7735_Width; }
 	int Height() const override { return ST7735_Height; }
+        Rect_i Viewport() const override
+        {
+                return Rect_i(Point2_i(area_x, area_y), Point2_i(area_width, area_height));
+        }
 
 	void PixelSet(int x, int y, RGBColor color) override;
 	RGBColor PixelGet(int x, int y) override;

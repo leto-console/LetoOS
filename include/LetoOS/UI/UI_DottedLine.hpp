@@ -19,13 +19,21 @@ public:
 
     void SetY(int y)
     {
-        line_y = y;
+        if (line_y != y)
+        {
+            line_y = y;
+            Invalidate();
+        }
     }
     int GetY() const { return line_y; }
 
     void SetStep(int step)
     {
-        this->step = step;
+        if (this->step != step)
+        {
+            this->step = step;
+            Invalidate();
+        }
     }
     int GetStep() const { return step; }
 

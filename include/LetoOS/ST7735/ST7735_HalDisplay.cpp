@@ -5,6 +5,7 @@
 #include <LetoOS/ST7735/ST7735_Screen.hpp>
 
 #include <LetoOS/ST7735/low_level/ST7735.h>
+#include <LetoOS/System/SystemSceneManager.hpp>
 
 
 ST7735_HalDisplay::ST7735_HalDisplay(SPI_HandleTypeDef* hspi)
@@ -35,12 +36,21 @@ bool ST7735_HalDisplay::Render(IDrawer* drawer)
 	int x = column * ST7735_Screen::area_width;
 	int y = row * ST7735_Screen::area_height;
 
-	//screen.ClearScreen();
+	// Начало прохода по тайлам: если у системного менеджера нет dirty-областей,
+	// кадр не рисуется и SPI не трогается
+	if (column == 0 && row == 0 &&
+		drawer == &SystemSceneManager::Instance() &&
+		!SystemSceneManager::Instance().HasPendingDirty())
+		return true;
+
 	screen.SetArea(x, y);
+	screen.ResetWritten();
 
 	drawer->Draw(screen);
 
-	ST7735_DrawImage(x, y, ST7735_Screen::area_width, ST7735_Screen::area_height, screen.image);
+	// Тайл, в который никто не писал, на дисплей не отправляется
+	if (screen.Written())
+		ST7735_DrawImage(x, y, ST7735_Screen::area_width, ST7735_Screen::area_height, screen.image);
 
 	/// Обработка рендеринга
 	int max_column = ST7735_WIDTH / ST7735_Screen::area_width - 1;

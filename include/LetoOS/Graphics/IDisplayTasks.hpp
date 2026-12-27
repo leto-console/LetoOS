@@ -24,7 +24,10 @@ protected:
 
 	bool Do() override
     {
-		return display->Render(&SystemSceneManager::Instance());
+		const bool rendered = display->Render(&SystemSceneManager::Instance());
+                if (rendered)
+                        SystemSceneManager::Instance().OnFrameRendered();
+                return rendered;
     }
 
 public:

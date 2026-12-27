@@ -75,6 +75,7 @@ RGBColor ST7735_Screen::PixelGet(int x, int y)
 
 void ST7735_Screen::FillScreen(RGBColor color)
 {
+	written += area_width * area_height;
 	if (!color.A) return;	
 	if (color == BlackColor)
 	{

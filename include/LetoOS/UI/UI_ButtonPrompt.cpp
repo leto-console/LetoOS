@@ -45,6 +45,7 @@ void UI_ButtonPrompt::SetInput(uint8_t input_id)
         }
         this->input_id = input_id;
         button.SetText(symbol);
+        Invalidate();
     }
 }
 
@@ -55,6 +56,7 @@ void UI_ButtonPrompt::SetText(StaticTextView text)
         this->text = text;
         text_label.SetText(text);
         text_label.Shrink();
+        Invalidate();
     }
 }
 
